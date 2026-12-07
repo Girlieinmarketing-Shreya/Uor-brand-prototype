@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rochester Brand Intelligence Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work tool for a brand team; plain words, short sentences, every screen ends in an action
+   IDEA a newsroom assignment desk: what to do, why, who owns it, and a button that moves it forward
+   PICTURE the hours-saved figure and the five-step flow from trend to scheduled post
+   COLOUR URochester Navy #001E5F rail and bands, white surface, Dandelion Yellow #FFD82B for what matters
+   TYPE Public Sans headings + Inter text
+   LAYOUT navy left rail; content to 1240px; on phones the rail becomes a scrolling top bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07112b);--ink:light-dark(#0d1530,#e9edf7);--mute:light-dark(#4f5a73,#a3adc4);
+--panel:light-dark(#f3f5fa,#0e1a3d);--line:light-dark(#dfe3ee,#22305a);
+--navy:#001E5F;--navy2:#0a2d7a;--gold:#FFD82B;--goldink:light-dark(#7a5d00,#FFD82B);
+--blue:light-dark(#1f4fd1,#7ea2ff);--good:light-dark(#137a43,#55d08c);--warn:light-dark(#995400,#ffb54d);--bad:light-dark(#b3261e,#ff7d74);
+--chip:light-dark(#e8ecf7,#16254f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Public Sans",Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.12}
+h1{font-size:clamp(26px,3.2vw,38px);font-weight:800;text-wrap:balance}
+h2{font-size:20px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:.3em 0}
+a{color:var(--blue)}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+.rail{background:var(--navy);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.brand b{font:800 16px/1.15 "Public Sans",sans-serif}
+.brand small{display:block;color:#b9c5e6;font-size:12px}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--gold);display:grid;place-items:center;flex:none}
+.nav a{display:flex;gap:10px;align-items:center;color:#dfe6f8;text-decoration:none;padding:9px 10px;border-radius:8px;font-weight:500;min-height:42px}
+.nav a:hover{background:#ffffff14}
+.nav a.on{background:#fff;color:var(--navy);font-weight:600}
+.nav a.on svg{color:var(--navy)}
+.nav svg{width:18px;height:18px;flex:none;color:var(--gold)}
+.rail .saved{margin-top:auto;background:#ffffff12;border-radius:10px;padding:12px;font-size:13px;color:#dbe3f7;text-decoration:none;display:block}
+.rail .saved b{display:block;font:800 26px/1.1 "Public Sans",sans-serif;color:var(--gold)}
+.ai-state{font-size:12px;color:#b9c5e6;padding:10px 4px 0}
+.ai-state i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8b95ad;margin-right:6px}
+.ai-state.live i{background:#4ade80}
+main{padding:24px max(3vw,16px) 60px;max-width:1300px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.top .sub{color:var(--mute);margin-top:6px;max-width:72ch;font-size:16px}
+.sample{font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card.tint{background:var(--panel);border-color:transparent}
+.card h2,.card h3{margin-bottom:10px}
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+.band h2,.band h3{color:#fff}
+.band p,.band .lab{color:#d3ddf5}
+.stats{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:18px;align-items:end}
+.stat b{display:block;font:800 clamp(30px,4vw,48px)/1 "Public Sans",sans-serif;color:#fff;margin:6px 0}
+.stat.big b{color:var(--gold);font-size:clamp(44px,6vw,72px)}
+.stat .lab{font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid #ffffff26;padding-top:16px}
+.step{position:relative;padding-right:22px}
+.step:not(:last-child)::after{content:"";position:absolute;right:8px;top:10px;width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px}
+.step b{display:block;margin:6px 0 2px;color:#fff}
+.step span{font-size:13px;color:#c5d1ef}
+.step em{display:block;font-style:normal;font-size:13px;color:var(--gold);font-weight:600;margin-top:4px}
+.task{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme=dark] .task .n{background:var(--gold);color:var(--navy)}
+.task .why{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.task .acts{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.chip.g{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.chip.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.r{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+button,.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--blue)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri-btn{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+:root[data-theme=dark] .pri-btn{background:var(--gold)!important;color:var(--navy)!important;border-color:var(--gold)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pri-btn{background:var(--gold)!important;color:var(--navy)!important;border-color:var(--gold)!important}}
+button.sm,.btn.sm{min-height:34px;padding:5px 11px;font-size:13px}
+button[disabled]{opacity:.55;cursor:wait}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border-radius:99px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .tabs button.on{background:var(--gold);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button.on{background:var(--gold);color:var(--navy)}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+select,input,textarea{font:16px Inter,sans-serif;width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px}
+textarea{min-height:190px;resize:vertical;line-height:1.5}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.score{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:800 26px "Public Sans",sans-serif;flex:none;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--chip) 0)}
+.score span{width:68px;height:68px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy2);border-radius:5px}
+:root[data-theme=dark] .bar i{background:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:var(--gold)}}
+.bar.hl i{background:var(--gold)}
+.brow{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 56px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+.trend{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px}
+.trend details summary{cursor:pointer;font-weight:600;color:var(--blue);margin-top:8px;min-height:32px;display:flex;align-items:center}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin-top:10px}
+.kv div>span:first-child{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.out{white-space:pre-wrap}
+.brief h3{margin:16px 0 4px}
+.flag{border-left:4px solid var(--warn);background:var(--panel);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.flag.r{border-color:var(--bad)}.flag.g{border-color:var(--good)}
+mark{border-radius:3px;padding:0 2px;color:inherit}
+mark.high{background:color-mix(in srgb,var(--bad) 28%,transparent);text-decoration:underline wavy var(--bad)}
+mark.med{background:color-mix(in srgb,var(--warn) 30%,transparent)}
+mark.low{background:color-mix(in srgb,var(--blue) 20%,transparent)}
+.saving{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.saving s{color:var(--mute);font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cal .dh{background:var(--panel);font-size:12px;font-weight:600;padding:6px 8px;color:var(--mute)}
+.cal .day{min-height:116px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px}
+.cal .day:nth-child(7n+1){border-left:0}
+.cal .day.out{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.cal .day.today .dn2{background:var(--gold);color:var(--navy);border-radius:6px;padding:0 6px}
+.cal .day.over{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.cal .day.conf{box-shadow:inset 0 0 0 2px var(--bad)}
+.dn2{font-size:12px;font-weight:700;align-self:flex-start}
+.cal.week .day{min-height:340px}
+.item{font-size:12px;line-height:1.3;padding:5px 6px;border-radius:6px;background:var(--chip);border:0;border-left:4px solid var(--c,#888);cursor:grab;text-align:left;width:100%;min-height:0;display:block;color:var(--ink);font-weight:500;white-space:normal}
+.item small{display:block;color:var(--mute)}
+.evt{font-size:11px;color:var(--goldink);font-weight:600}
+.mix{display:flex;height:16px;border-radius:8px;overflow:hidden}
+.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:20px;width:min(560px,94vw)}
+dialog::backdrop{background:#00102e88}
+.digest{border:1px solid var(--line);border-radius:12px;padding:24px}
+.digest h3{margin:18px 0 6px;padding-top:12px;border-top:2px solid var(--navy)}
+:root[data-theme=dark] .digest h3{border-color:var(--gold)}
+.digest ol,.digest ul{padding-left:1.2em;margin:.3em 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input{width:80px;min-height:36px;padding:4px 8px;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi b{display:block;font:800 clamp(22px,2.4vw,28px)/1.1 "Public Sans",sans-serif;margin:4px 0}
+.up{color:var(--good)!important;font-weight:600}.dn{color:var(--bad)!important;font-weight:600}
+.fig{position:relative;min-height:300px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+:root[data-theme=dark] .hlline{stroke:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hlline{stroke:var(--gold)}}
+.list{list-style:none;margin:0;padding:0}.list li{padding:10px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}
+.ib{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.side{position:sticky;top:16px}
+.sug{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sug:first-child{border-top:0}
+.idea{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px;margin-top:10px}
+.idea .sug{padding:10px 0 0;margin-top:10px}
+.like.on{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:transparent}
+.tr{margin-top:4px}.tr details summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:28px;display:flex;align-items:center}
+.star{min-height:34px;font-size:18px;padding:0 10px;color:var(--mute)}.star.on{color:var(--goldink)}
+.ichat{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.msgs{height:380px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:12px;background:var(--panel)}
+.msg .sug{padding:8px 0}.msg .sug:first-of-type{border-top:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;max-width:85%}
+.composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#tsv{scroll-margin-top:16px}@media(max-width:860px){#tsv{scroll-margin-top:72px}}.tsum{gap:18px}.tsum div{display:flex;flex-direction:column}.tsum b{font:800 22px/1.1 "Public Sans",sans-serif;color:var(--ink)}.tsum span{font-size:12px;color:var(--mute)}
+.tbars{margin-top:14px;display:grid;gap:12px}.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}.tl{font-size:14px}.tl i{color:var(--mute);font-style:normal}
+.tr{display:flex;align-items:center;gap:8px;height:18px}.tr em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}.bar{display:block;height:10px;border-radius:5px}.bar.man{background:light-dark(#c7cfdf,#3a4a78)}.bar.hub{background:var(--gold)}
+@media(max-width:700px){.tb{grid-template-columns:1fr;gap:4px}.tsum{flex-wrap:wrap}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vs .card ul{padding-left:1.1em;margin:0}
+.vs .card li{margin:6px 0}
+.abtn{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--navy)!important;color:#fff!important;border:2px solid var(--gold)!important;border-radius:99px;padding:10px 18px;min-height:48px;box-shadow:0 6px 20px #00102e40}
+.abtn[hidden]{display:none}
+.abtn svg{color:var(--gold)}
+.apanel{position:fixed;right:20px;bottom:20px;z-index:20;width:min(400px,calc(100vw - 24px));height:min(580px,calc(100vh - 40px));background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px #00102e40}
+.apanel[hidden]{display:none}
+.apanel header{background:var(--navy);color:#fff;padding:8px 10px 8px 14px;display:flex;justify-content:space-between;align-items:center}
+.apanel header button{background:transparent;color:#fff;border-color:#ffffff40}
+.apanel .msgs{height:auto;flex:1}
+.apanel .msg{font-size:14px}.apanel .msg p{margin:0 0 6px}.apanel .msg ul{margin:4px 0;padding-left:1.1em}
+.achips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;flex:none}
+.achips button{flex:none;border-radius:99px}
+.nav .cnt{margin-left:auto;background:var(--gold);color:var(--navy);border-radius:99px;font-size:12px;font-weight:700;padding:1px 8px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.toast{transition:none}}
+@media(max-width:1100px){.ib{grid-template-columns:1fr}.side{position:static;order:-1}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.big{grid-column:1/-1}.wk2{grid-template-columns:1fr!important}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:sticky;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px;z-index:5}.rail>*{flex:none}.brand{padding:0 6px 0 0}.brand>div:last-child{display:none}.nav{display:flex;gap:2px}.nav a{white-space:nowrap;flex:none}.rail .saved,.ai-state{display:none}.g2,.vs{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;gap:14px}.step::after{display:none}}
+@media(max-width:600px){.apanel{right:12px;bottom:12px;height:calc(100vh - 80px)}.abtn{right:12px;bottom:12px}.sug{grid-template-columns:1fr}.sug>.row{flex-direction:row!important;flex-wrap:wrap}.g3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.cal .day{min-height:80px;padding:3px}.item small{display:none}.cal.week{grid-template-columns:1fr}.cal.week .dh{display:none}.cal.week .day{min-height:70px;border-left:0}.trend{grid-template-columns:1fr}.task{grid-template-columns:30px minmax(0,1fr)}.task .acts{grid-column:2;flex-direction:row;flex-wrap:wrap}.digest{padding:16px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+  <div class="brand"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#001E5F"><circle cx="12" cy="12" r="3.2"/><g id="pt"><ellipse cx="12" cy="5" rx="1.6" ry="3.4"/></g><use href="#pt" transform="rotate(45 12 12)"/><use href="#pt" transform="rotate(90 12 12)"/><use href="#pt" transform="rotate(135 12 12)"/><use href="#pt" transform="rotate(180 12 12)"/><use href="#pt" transform="rotate(225 12 12)"/><use href="#pt" transform="rotate(270 12 12)"/><use href="#pt" transform="rotate(315 12 12)"/></svg></div><div><b>Brand Intelligence Hub</b><small>University of Rochester, prototype</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <a class="saved" href="#week" id="railsaved" data-tsv="1"></a>
+  <div class="ai-state" id="aistate"><i></i><span>Built-in engine</span></div>
+</aside>
+<main id="main"><p>Loading the Brand Intelligence Hub.</p></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<button class="abtn" id="abtn" aria-expanded="false" aria-controls="apanel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask the assistant</button>
+<section class="apanel" id="apanel" hidden aria-label="Marketing assistant"><header><b>Marketing assistant</b><span class="row" style="gap:4px"><button class="sm" id="aclear">Clear</button><button class="sm" id="aclose" aria-label="Close assistant">✕</button></span></header>
+<div class="msgs" id="amsgs"></div><div class="achips" id="achips"></div><form class="composer" id="aform"><input id="ain" placeholder="Ask anything about this week’s marketing" autocomplete="off" aria-label="Ask the assistant"><button class="pri-btn">Ask</button></form></section>
+<script>
+{
+/* ---------- utilities ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s??'').replace(/\s*[—–]\s*/g,', ').replace(/,\s*,/g,',');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400)};
+const store={get(k,d){try{const v=localStorage.getItem('rbih2-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rbih2-'+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtD=s=>parseD(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Your browser blocked copying')}};
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+
+/* ---------- live AI (Claude) with built-in fallback ---------- */
+let AI=null,DL=null;const C=window.claude;
+if(C&&C.use){C.use('sample').then(s=>{AI=s;if(s){const a=$('#aistate');a.classList.add('live');a.querySelector('span').textContent='Live AI on';render()}}).catch(()=>{});
+ C.use('downloads').then(d=>{DL=d;if(d&&cur()==='week')render()}).catch(()=>{})}
+const RULES='Write in plain, simple English that a busy marketer understands at a glance. Short sentences. Never use em dashes or en dashes. No buzzwords.';
+async function ask(prompt,opts={}){if(!AI)return null;try{const r=await AI(prompt,opts);return r.text}catch(e){if(e&&e.code==='not_granted'){AI=null;$('#aistate').classList.remove('live')}toast('Live AI was unavailable, so the built-in engine answered');return null}}
+const parseJSON=t=>{if(!t)return null;const m=t.match(/\{[\s\S]*\}/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){return null}};
+const busy=(btn,on)=>{if(!btn)return;btn.disabled=on;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> Working'}else if(btn.dataset.l)btn.innerHTML=btn.dataset.l};
+
+/* ---------- reference data ---------- */
+const TODAY=new Date();const WEEK_START='2026-12-07';const WEEK_LABEL='Week of December 7, 2026';
+const BRAND={oneLiner:'The University of Rochester is where curiosity and creativity connect to make our world ever better.',motto:'Meliora, which means “ever better”',colors:'URochester Navy and Dandelion Yellow (#FFD82B). Dark text on light backgrounds for accessibility.',style:'Editorial style follows the Chicago Manual of Style and Merriam-Webster, with sparing (“down style”) capitalization.',
+ links:[['Editorial style guide','https://www.rochester.edu/communications/resources/style-guide/'],['Brand site','https://brand.rochester.edu/'],['Brand identity guidelines','https://www.rochester.edu/communications/resources/brand-identity/guidelines'],['Identity guide (PDF)','https://www.rochester.edu/communications/wp-content/uploads/2022/11/identity-guide.pdf']]};
+const PILLARS={student:['Student life','#1f4fd1'],research:['Research','#0b8a7a'],faculty:['Faculty expertise','#7a4fd1'],alumni:['Alumni','#c2410c'],admissions:['Admissions','#b8860b'],events:['Campus events','#be185d'],community:['Community impact','#15803d']};
+const PLATFORMS=['Instagram','TikTok','LinkedIn','Facebook','YouTube','Threads'];
+const TEAM=['Avery Chen (Social)','Jordan Ruiz (Video)','Priya Nair (Content)','Marcus Bell (Design)','Elena Ortiz (Research news)'];
+const STATUSES=['Idea','In production','Under review','Approved','Scheduled','Published'];
+const q=s=>encodeURIComponent(s);
+const TRENDS=[
+ {id:'t1',name:'Finals week “study with me” videos',cat:'high',plat:['TikTok','Instagram'],score:93,desc:'Students film themselves studying in real time, with the clock, the snacks and the snow outside. This happens every finals season and students watch to feel less alone.',growth:'About 140% more posts than last week',life:'2 to 3 weeks, until finals end',aud:'Prospective and current students, parents',exec:'Ask 3 student creators to film 20 to 30 second clips in Rush Rhees Library, Gleason Library and a residence hall lounge. Keep it real and let them write the captions.',risk:'Do not make all-nighters look normal. Add a study break or wellness tip. Get permission from anyone on camera.',hook:'“POV: it’s 11 p.m. in Rush Rhees and the snow just started.”',win:'Sunday to Wednesday, 7 to 10 p.m.',src:'https://www.tiktok.com/search?q='+q('study with me finals'),pillar:'student'},
+ {id:'t2',name:'Year in review photo dumps',cat:'high',plat:['Instagram','Threads'],score:90,desc:'A carousel of 10 to 20 casual photos that sums up the year. People save and share these a lot in December.',growth:'Peaks in the last 3 weeks of December',life:'Until about January 5',aud:'Students, alumni, parents, prospective students',exec:'Post “2026 at Rochester”: Meliora Weekend, research moments, Eastman concerts, snow days and commencement. Use photos from student photographers and credit them.',risk:'Low. Check photo permissions and show students from many schools and backgrounds.',hook:'“2026, but make it Meliora.”',win:'December 14 to 22, late morning',src:'https://www.instagram.com/explore/tags/photodump/',pillar:'student'},
+ {id:'t3',name:'“Explain my research in 60 seconds”',cat:'high',plat:['TikTok','YouTube','Instagram'],score:89,desc:'A researcher explains their work fast, using a whiteboard or one object from the lab. It builds trust and does well on YouTube Shorts.',growth:'Growing steadily, about 35% more each quarter',life:'Works all year',aud:'General public, future graduate students, reporters',exec:'Start a weekly series with the Institute of Optics, the Laboratory for Laser Energetics and URMC. One whiteboard, one object, one minute. The researcher checks the facts before it posts.',risk:'Making the science too simple. The researcher must approve each video, and claims should link to the study.',hook:'“This laser is one of the most powerful in the world. Here is what it does, in 60 seconds.”',win:'Tuesday and Thursday, midday',src:'https://www.youtube.com/results?search_query='+q('explain my research in 60 seconds'),pillar:'research'},
+ {id:'t4',name:'“What I learned this year” posts on LinkedIn',cat:'high',plat:['LinkedIn'],score:85,desc:'Faculty and alumni write short, personal posts about a lesson from the year. LinkedIn shows personal stories to more people than company news.',growth:'Posts with a slide document reach about 1.6 times more people',life:'Works all year, best in December',aud:'Alumni, donors, employers, future graduate students',exec:'Help 4 faculty members and alumni write “3 things my students taught me in 2026.” They post from their own accounts and the University page shares it.',risk:'The words must be the author’s own. Stay away from political topics.',hook:'“I have taught for 18 years. This semester a sophomore changed how I teach.”',win:'Tuesday to Thursday, 8 to 10 a.m.',src:'https://www.linkedin.com/search/results/content/?keywords='+q('what I learned this year'),pillar:'faculty'},
+ {id:'t5',name:'Campus “unsung heroes”',cat:'high',plat:['Instagram','TikTok','Facebook'],score:82,desc:'Short profiles of the staff who keep campus running: snow crews, dining, libraries and labs. Warm stories that people share around the holidays.',growth:'About twice as many comments as a normal post',life:'2 to 4 weeks, and you can repeat it',aud:'Community, parents, alumni, students',exec:'Make a 3 part holiday series: the snow crew at 4 a.m., a dining chef’s finals week comfort food, and a librarian’s quiet floor rules.',risk:'Get each staff member’s permission. Do not show security procedures.',hook:'“While you slept, these folks moved 2 tons of snow.”',win:'Monday and Wednesday mornings',src:'https://www.tiktok.com/search?q='+q('day in the life campus staff'),pillar:'community'},
+ {id:'t6',name:'“Wrapped” style year in numbers',cat:'high',plat:['Instagram','Facebook','LinkedIn'],score:78,desc:'Bold cards with big numbers about the year, like the music app year recaps. Easy to share.',growth:'Happens every December',life:'About 2 weeks',aud:'Alumni, donors, parents',exec:'An animated carousel of checked 2026 numbers: research awards, volunteer hours, concerts. Every number needs someone who confirms it.',risk:'High if a number is wrong. Use only figures confirmed by Institutional Research.',hook:'“Your University, Wrapped: 2026 edition.”',win:'December 15 to 19',src:'https://www.instagram.com/explore/tags/wrapped/',pillar:'community'},
+ {id:'t7',name:'One question posts on Threads',cat:'explore',plat:['Threads'],score:74,desc:'A simple open question that gets people talking, like “What class changed your mind?” Very little work for a lot of replies.',growth:'Threads gets more replies per post than our other channels',life:'Ongoing',aud:'Alumni, current students',exec:'Post one question each week and reply to the best answers. Try it for 4 weeks and then decide.',risk:'Replies need watching. Write simple reply rules and know who to call if a thread turns negative.',hook:'“Alumni: which Rochester class still lives in your head rent free?”',win:'Friday afternoon',src:'https://www.threads.net/search?q='+q('what class changed your life'),pillar:'alumni'},
+ {id:'t8',name:'Cozy snow videos for studying',cat:'explore',plat:['YouTube'],score:70,desc:'Long, calm videos of falling snow or a quiet library that students play while they study. They keep earning views for months.',growth:'Steady every winter',life:'December to February',aud:'Students, alumni who live far away',exec:'Film one 2 hour shot of snow falling over Eastman Quadrangle with the real sound. Low cost if a camera is free overnight.',risk:'Low. Avoid showing faces and use only natural sound.',hook:'“Study with Rochester snow, 2 hours.”',win:'Before the first big snowstorm',src:'https://www.youtube.com/results?search_query='+q('snowy campus ambience study'),pillar:'student'},
+ {id:'t9',name:'“Get ready with me” for winter graduation',cat:'explore',plat:['TikTok','Instagram'],score:62,desc:'A student talks to the camera while getting ready for a big day. Works only when a real student leads it.',growth:'Spikes around big events',life:'About 1 week',aud:'Prospective students, families',exec:'Only with a student who wants to do it. Focus on the story, such as a first generation graduate whose family is flying in.',risk:'It can feel staged. Let the student own it.',hook:'“Get ready with me for the day my mom flies in to watch me graduate.”',win:'The morning of the event',src:'https://www.tiktok.com/search?q='+q('grwm graduation'),pillar:'student'},
+ {id:'t10',name:'AI selfie filters',cat:'no',plat:['Instagram','TikTok'],score:31,desc:'Apps that turn photos of people into stylized AI portraits.',growth:'Popular but fading fast, about 20% fewer posts each week',life:'A few days',aud:'General',exec:'Skip this on official accounts.',risk:'Questions about consent, image rights and data use. The look does not match our brand, and people may criticize the use of AI.',hook:'Not applicable',win:'Not applicable',src:'https://www.tiktok.com/search?q='+q('ai filter trend'),pillar:'student'},
+ {id:'t11',name:'“Rage bait” and prank videos',cat:'no',plat:['TikTok'],score:14,desc:'Videos made to start arguments in the comments or make fun of people.',growth:'Very popular',life:'Short',aud:'General',exec:'Do not use.',risk:'High risk to our reputation, and it goes against a welcoming, “ever better” voice.',hook:'Not applicable',win:'Not applicable',src:'https://www.tiktok.com/search?q='+q('rage bait trend'),pillar:'student'}
+];
+const COMP=[
+ {n:'Cornell University',f:'1.9M',er:3.1,top:'Beautiful campus scenery, farming and sustainability research, and its New York City tech campus',themes:['Campus scenery','Sustainability','Two campuses'],plat:'Instagram shows seasonal campus beauty. LinkedIn shares research news. TikTok uses student comedy.',eng:'Scenery posts get saved. Research news gets shared on LinkedIn.',inn:'Uses the campus and the seasons as the main character.',gap:'Almost no videos that show how the research actually works.',learn:'We have beautiful seasons too. Our edge is showing how our science works, which Cornell rarely does.',brief:'A behind the scenes look at an optics lab, showing how the research works',cat:'research'},
+ {n:'Duke University',f:'2.3M',er:3.6,top:'Medical and health discoveries, basketball moments, Duke Gardens',themes:['Health','Basketball','Campus buildings'],plat:'Instagram is about school spirit and sports. YouTube has doctors explaining health topics. LinkedIn covers its health system.',eng:'Sports posts spike fast and fade fast. Health explainers keep getting views.',inn:'Doctors explain health news in short videos.',gap:'Arts and humanities barely show up.',learn:'URMC lets us do health explainers too, and the Eastman School of Music gives us an arts story Duke cannot tell. Pair music with medicine.',brief:'How music helps patients heal, with Eastman musicians and URMC doctors',cat:'research'},
+ {n:'University of Michigan',f:'3.4M',er:2.8,top:'Game day spirit, student traditions, a huge alumni community',themes:['School spirit','Traditions','Alumni pride'],plat:'Instagram and TikTok are loud and full of energy. Facebook speaks to alumni. They started early on Threads with questions.',eng:'Huge reach, but engagement drops outside football season.',inn:'Reposts a lot of photos and videos made by students and alumni.',gap:'Because they are so big, small class moments get lost.',learn:'Do not try to be bigger. Be closer: small classes, professors who know your name, a curriculum you design yourself.',brief:'A professor who knows every student by name, told by the students',cat:'faculty'},
+ {n:'Carnegie Mellon University',f:'0.9M',er:4.2,top:'Robots and AI in action, the School of Drama, computer science research',themes:['Tech demos','Art plus technology','Startups'],plat:'TikTok and Reels show robots working, which people share a lot. LinkedIn shares AI expertise. YouTube has lab tours.',eng:'Their demo videos get the most shares and saves of any school here.',inn:'They show the technology working instead of describing it.',gap:'Student life and warmth are hard to find.',learn:'Copy their habit of showing, not telling. Film our lasers, optics and medical devices actually working.',brief:'Watch the OMEGA laser fire, explained by a student who works on it',cat:'research'},
+ {n:'Northwestern University',f:'1.2M',er:3.0,top:'Lakefront campus, journalism, easy access to Chicago',themes:['Lake and city','Storytelling','Careers'],plat:'Instagram shows the lakefront. LinkedIn focuses on careers. YouTube has polished short documentaries.',eng:'Their short documentaries keep people watching on YouTube.',inn:'Student journalists help make the content.',gap:'Very little casual, phone-shot TikTok content.',learn:'Pay a small team of student creators. Our writing and film students could lead it.',brief:'A student creator team that films real campus life every week',cat:'student'},
+ {n:'Syracuse University',f:'1.1M',er:3.4,top:'Orange school spirit, media students, funny snow day posts',themes:['Spirit and humor','Media talent','Veterans'],plat:'TikTok is funny, often about snow. Instagram is about sports. LinkedIn celebrates media alumni.',eng:'Funny posts win on TikTok. Snow posts spike every storm.',inn:'They turned bad weather into part of who they are.',gap:'Research stories are hard to find.',learn:'Snow is part of life in Upstate New York. We can own “snow plus science”: the science of snowflakes and lake effect storms.',brief:'The science of lake effect snow, explained by a Rochester researcher',cat:'research'}
+];
+const EVENTS=[
+ ['2026-12-04','Hanukkah begins at sundown (December 4 to 12)','Culture'],
+ ['2026-12-07','Last week of classes and start of finals (confirm dates with the Registrar)','Academic'],
+ ['2026-12-15','Early Decision I decisions, usually mid-December (confirm the date with Admissions)','Admissions'],
+ ['2026-12-21','Winter solstice, the shortest day of the year','Season'],
+ ['2026-12-23','Winter break messages','Academic'],
+ ['2026-12-26','Kwanzaa begins (December 26 to January 1)','Culture'],
+ ['2027-01-01','New Year’s Day','Season'],
+ ['2027-01-18','Martin Luther King Jr. Day','Commemoration']];
+const SEED_CAL=[
+ {id:'c1',title:'Finals “study with me” video (Rush Rhees)',date:'2026-12-07',plat:'TikTok',pillar:'student',status:'In production',owner:TEAM[1],camp:'Finals season',aud:'Prospective students'},
+ {id:'c2',title:'Study break and wellness tips carousel',date:'2026-12-08',plat:'Instagram',pillar:'community',status:'Approved',owner:TEAM[0],camp:'Finals season',aud:'Current students'},
+ {id:'c3',title:'Laser fusion in 60 seconds',date:'2026-12-08',plat:'YouTube',pillar:'research',status:'Under review',owner:TEAM[4],camp:'Research spotlight',aud:'General public'},
+ {id:'c4',title:'Faculty post: “3 things my students taught me”',date:'2026-12-09',plat:'LinkedIn',pillar:'faculty',status:'Idea',owner:TEAM[2],camp:'Year in review',aud:'Alumni and donors'},
+ {id:'c5',title:'Unsung heroes #1: the snow crew at 4 a.m.',date:'2026-12-09',plat:'Instagram',pillar:'community',status:'Scheduled',owner:TEAM[1],camp:'Holiday',aud:'Parents and community'},
+ {id:'c6',title:'Eastman holiday concert highlights',date:'2026-12-10',plat:'Facebook',pillar:'events',status:'Scheduled',owner:TEAM[0],camp:'Holiday',aud:'Alumni and donors'},
+ {id:'c7',title:'Threads: “Which class changed your mind?”',date:'2026-12-11',plat:'Threads',pillar:'alumni',status:'Approved',owner:TEAM[0],camp:'Year in review',aud:'Alumni and donors'},
+ {id:'c8',title:'Instagram Story: finals countdown',date:'2026-12-11',plat:'Instagram',pillar:'student',status:'Idea',owner:TEAM[3],camp:'Finals season',aud:'Current students'},
+ {id:'c8b',title:'Holiday Reel: campus lights',date:'2026-12-11',plat:'Instagram',pillar:'events',status:'In production',owner:TEAM[3],camp:'Holiday',aud:'Parents and community'},
+ {id:'c9',title:'Early Decision welcome kit for admitted students',date:'2026-12-15',plat:'Instagram',pillar:'admissions',status:'In production',owner:TEAM[3],camp:'Admissions',aud:'Prospective students'},
+ {id:'c10',title:'“2026 at Rochester” photo dump',date:'2026-12-16',plat:'Instagram',pillar:'student',status:'Idea',owner:TEAM[0],camp:'Year in review',aud:'Prospective students'},
+ {id:'c11',title:'Alumni story: from an optics lab to a startup',date:'2026-12-17',plat:'LinkedIn',pillar:'alumni',status:'Idea',owner:TEAM[2],camp:'Year in review',aud:'Alumni and donors'},
+ {id:'c12',title:'Rochester Wrapped: the year in checked numbers',date:'2026-12-18',plat:'Facebook',pillar:'community',status:'Idea',owner:TEAM[2],camp:'Year in review',aud:'Alumni and donors'},
+ {id:'c13',title:'Snow study video, 2 hours',date:'2026-12-21',plat:'YouTube',pillar:'student',status:'Idea',owner:TEAM[1],camp:'Holiday',aud:'Current students'},
+ {id:'c14',title:'Fall semester recap',date:'2026-12-02',plat:'Instagram',pillar:'student',status:'Published',owner:TEAM[0],camp:'Year in review',aud:'Prospective students'}];
+let CAL=store.get('cal',null)||SEED_CAL.map(x=>({...x}));
+const saveCal=()=>store.set('cal',CAL);
+/* time saved: minutes by hand vs with the hub, per task, per week (editable estimates) */
+const IMPACT_SEED=[
+ {k:'trend',task:'Scan 6 platforms for trends and decide which fit us',n:1,man:180,hub:20,where:'trends'},
+ {k:'comp',task:'Check what 6 peer universities posted',n:1,man:120,hub:15,where:'competitors'},
+ {k:'brief',task:'Write a content brief for several platforms',n:5,man:90,hub:15,where:'studio'},
+ {k:'review',task:'Brand, grammar and claims review of a post',n:15,man:20,hub:4,where:'guardian'},
+ {k:'ideas',task:'Come up with fresh ideas for a season or topic',n:1,man:120,hub:15,where:'week'},
+ {k:'perf',task:'Pull numbers from 6 platforms and explain what worked',n:1,man:150,hub:15,where:'performance'},
+ {k:'report',task:'Write the weekly report for leadership',n:1,man:120,hub:10,where:'week'}];
+let IMPACT=store.get('impact2',null)||IMPACT_SEED.map(x=>({...x}));
+const saved=()=>IMPACT.reduce((a,t)=>a+(t.man-t.hub)*t.n,0)/60;
+const manualH=()=>IMPACT.reduce((a,t)=>a+t.man*t.n,0)/60;
+const imp=k=>IMPACT.find(t=>t.k===k);
+const fmtMin=m=>{if(m<60)return`${m} min`;const h=+(m/60).toFixed(1);return`${h} ${h===1?'hr':'hrs'}`};
+const savingChip=k=>{const t=imp(k);return`<span class="saving" title="Estimate, not a measured result.">Saves about ${t.man-t.hub} min each time <s>${t.man} min by hand</s></span>`};
+
+/* ---------- navigation ---------- */
+const IC={
+ week:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="2"/>',
+ trends:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2"/>',
+ competitors:'<path d="M3 20h18M5 20V9l4-3 4 3v11M13 20v-7l6-3v10" fill="none" stroke="currentColor" stroke-width="2"/>',
+ studio:'<path d="M4 20l4-1L19 8l-3-3L5 16zM14 6l3 3" fill="none" stroke="currentColor" stroke-width="2"/>',
+ guardian:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/>',
+ performance:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2"/>',
+ saved:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2"/>',
+};
+const VIEWS=[['week','This Week'],['trends','Trend Intelligence'],['competitors','Competitor Intelligence'],['studio','Content Studio'],['guardian','Brand Guardian'],['performance','Performance Intelligence'],['saved','Saved trends']];
+const cur=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'week'};
+function navR(){$('#nav').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}" class="${cur()===k?'on':''}"><svg viewBox="0 0 24 24" fill="currentColor">${IC[k]}</svg>${l}${k==='saved'&&SAVED.length?`<span class="cnt">${SAVED.length}</span>`:''}</a>`).join('');
+ $('#railsaved').innerHTML=`<b>${saved().toFixed(1)} hrs</b>saved for the team each week (estimate)`}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+/* ---------- shared pieces ---------- */
+const head=(t,s,right='')=>`<div class="top"><div><h1>${t}</h1>${s?`<p class="sub">${s}</p>`:''}</div><div class="row">${right}</div></div>`;
+const chipCat=c=>c==='high'?'<span class="chip g">Strong fit</span>':c==='explore'?'<span class="chip w">Worth testing</span>':'<span class="chip r">Skip it</span>';
+const ring=v=>`<div class="score" style="--v:${v};--c:${v>=75?'var(--good)':v>=50?'var(--warn)':'var(--bad)'}"><span>${v}</span></div>`;
+const weekItems=()=>{const s=parseD(WEEK_START),e=new Date(s);e.setDate(e.getDate()+6);return CAL.filter(c=>{const d=parseD(c.date);return d>=s&&d<=e}).sort((a,b)=>a.date.localeCompare(b.date))};
+function conflictsOf(items){const by={};items.forEach(c=>(by[c.date]=by[c.date]||[]).push(c));const out=[];
+ Object.entries(by).forEach(([d,arr])=>{const pc={};arr.forEach(c=>pc[c.plat]=(pc[c.plat]||0)+1);Object.entries(pc).forEach(([p,n])=>{if(n>1)out.push([d,`${n} ${p} posts on the same day. They will compete with each other for reach.`])});if(arr.length>3)out.push([d,`${arr.length} posts in one day is too many.`]);const own={};arr.forEach(c=>{if(!['Published','Scheduled'].includes(c.status))own[c.owner]=(own[c.owner]||0)+1});Object.entries(own).forEach(([o,n])=>{if(n>2)out.push([d,`${o.split(' (')[0]} has ${n} unfinished pieces due that day.`])})});return out.sort((a,b)=>a[0].localeCompare(b[0]))}
+/* hand-off between tools */
+const HAND={};
+function toStudio(o){HAND.studio=o;go('studio')}
+function toGuardian(o){HAND.guardian=o;go('guardian')}
+
+/* ---------- 1. This Week ---------- */
+function vWeek(){
+  const wk=weekItems(),need=wk.filter(c=>['Idea','In production','Under review'].includes(c.status)).length;
+    const TASKS=[
+   {t:'Post the finals “study with me” videos on TikTok and Reels',why:'This is the strongest trend for us this week (93 out of 100). Student-made videos are our best performing format. It runs out when finals end, so it has to go out now.',who:'Jordan',due:'Monday',acts:`<button class="sm pri-btn" data-brief="t1">Draft the brief</button><a class="btn sm" href="#trends">See the trend</a>`},
+   {t:'Approve the “laser fusion in 60 seconds” video for Tuesday',why:'Carnegie Mellon wins by showing technology working. This is our version, and Cornell and Duke are not doing it. The draft caption makes claims we cannot back up, so check it first.',who:'Elena',due:'Tuesday',acts:`<button class="sm pri-btn" data-check="laser">Check the caption</button><a class="btn sm" href="#performance">Why explainers work</a>`},
+   {t:'Get the Early Decision welcome kit ready',why:'Admitted students share their acceptance online. Being ready on day one turns that excitement into free reach. Confirm the date with Admissions before scheduling.',who:'Marcus',due:'Friday',acts:`<button class="sm pri-btn" data-ed="1">Draft the brief</button>`},
+   {t:'Find admissions ideas for this week',why:'Admissions is our weakest topic (2.6% engagement), and this week has no admissions posts. The assistant can suggest ones that fit this season and our best formats.',who:'Priya',due:'Tuesday',acts:`<button class="sm pri-btn" data-ask="Give me admissions content ideas for this season">Ask the assistant</button>`},
+   {t:'Swap Facebook link posts for photos and video',why:'Link posts with no media got 1.1% engagement last month, the lowest of any format. Photo albums and short videos do much better with parents and alumni.',who:'Avery',due:'Thursday',acts:`<a class="btn sm pri-btn" href="#performance">See the numbers</a>`}];
+  return head('Your team’s plan for this week',`${WEEK_LABEL}. Built automatically from this week’s trends, what peer universities are posting, and last month’s results. Each task has a button that does the first step for you.`)+
+  `<section class="band"><div class="stats">
+    <div class="stat big"><span class="lab">Time saved for the team this week</span><b>${saved().toFixed(1)} hours</b><span class="lab">The same work takes about ${manualH().toFixed(0)} hours by hand. <a href="#week" data-tsv="1" style="color:var(--gold)">See where the time comes from</a></span></div>
+    <div class="stat"><span class="lab">Posts planned</span><b>${wk.length}</b><span class="lab">across ${new Set(wk.map(c=>c.plat)).size} platforms</span></div>
+    <div class="stat"><span class="lab">Still need work</span><b>${need}</b><span class="lab">ideas, drafts or reviews</span></div>
+    <div class="stat"><span class="lab">Saved trends</span><b>${SAVED.length}</b><span class="lab"><a href="#saved" style="color:var(--gold)">See them</a></span></div></div>
+   <div class="flow">${[['Spot the trend','11 trends scored for fit with our brand','3 hours down to 20 min'],['Learn from peers','6 universities, turned into ideas','2 hours down to 15 min'],['Draft the brief','A different plan for each platform','90 min down to 15 min'],['Check the brand','Voice, facts, grammar, access','20 min down to 4 min'],['Results and report','What worked, and the weekly report','4.5 hours down to 25 min']].map((s,i)=>`<div class="step"><span class="n">${i+1}</span><b>${s[0]}</b><span>${s[1]}</span><em>${s[2]}</em></div>`).join('')}</div></section>
+  <div class="grid g2 wk2" style="margin-top:16px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+   <div class="card"><h2>Do these 5 things this week</h2>${TASKS.map((t,i)=>`<div class="task"><span class="n">${i+1}</span><div><b>${esc(t.t)}</b><p class="why">${esc(t.why)}</p><span class="chip">Owner: ${t.who}</span> <span class="chip">Due ${t.due}</span></div><div class="acts">${t.acts}</div></div>`).join('')}</div>
+   <div class="grid" style="align-content:start">
+    <div class="card"><h2>Coming up</h2>${EVENTS.slice(1,6).map(e=>`<div class="task" style="grid-template-columns:96px minmax(0,1fr);padding:8px 0"><b class="small">${fmtD(e[0])}</b><span class="small">${esc(e[1])}</span></div>`).join('')}</div>
+    <div class="card tint"><h2>Why not just use ChatGPT?</h2><ul class="small" style="padding-left:1.1em;margin:0">
+     <li><b>A chat starts blank every time.</b> Here, the Rochester brand rules, our peers, our calendar and our team are already loaded.</li>
+     <li style="margin-top:6px"><b>A chat gives you text.</b> Here, work moves forward: trend to brief to brand check, in a few clicks.</li>
+     <li style="margin-top:6px"><b>A chat depends on who asks.</b> Here, every post gets the same brand check, so quality does not change with who is on shift.</li>
+     <li style="margin-top:6px"><b>A chat forgets.</b> Here, saved trends, results and the weekly report stay in one place the whole team sees.</li></ul></div></div></div>
+  <div class="card" id="tsv" style="margin-top:16px"><div class="row between"><div><h2>Where the time comes from</h2><p class="small muted">Each task by hand compared with the same task using the hub. People still make every decision.</p></div><div class="row tsum"><div><b>${saved().toFixed(1)} hrs</b><span>saved a week</span></div><div><b>${Math.round(saved()*48)} hrs</b><span>saved a year</span></div><div><b>${(saved()*48/40).toFixed(0)} weeks</b><span>of one person’s full-time work</span></div></div></div>
+   <div class="tbars">${IMPACT.map(t=>{const mx=Math.max(...IMPACT.map(x=>x.man*x.n));return`<div class="tb"><span class="tl">${t.task}${t.n>1?` <i>(${t.n} a week)</i>`:''}</span><div class="tt"><div class="tr"><span class="bar man" style="width:${t.man*t.n/mx*72}%"></span><em>${fmtMin(t.man*t.n)} by hand</em></div><div class="tr"><span class="bar hub" style="width:${Math.max(1,t.hub*t.n/mx*72)}%"></span><em>${fmtMin(t.hub*t.n)} with the hub</em></div></div></div>`}).join('')}</div>
+   <p class="small muted" style="margin-top:10px">${manualH().toFixed(0)} hours of work by hand drops to about ${(manualH()-saved()).toFixed(0)} hours. These are starting estimates over 48 working weeks. Time a few real tasks before and after to replace them.</p></div>
+  <section style="margin-top:16px"><div class="row between" style="margin-bottom:10px"><div><h2>Weekly report for leadership</h2><p class="small muted">About 2 hours to write by hand. This one builds itself from the trends, results and schedule.</p></div><div class="row"><button class="sm pri-btn" id="dcopy">Copy report</button>${DL?'<button class="sm" id="ddl">Download</button>':''}${AI?'<button class="sm" id="dai">Write a short summary</button>':''}</div></div>
+  <div id="dsum"></div><article class="digest" id="dbody">${digestHTML()}</article></section>
+  <p class="sample" style="margin-top:12px">Engagement numbers, peer figures and trend volumes are sample data for this prototype. Time savings are starting estimates, not measured results.</p>`;
+}
+function digestHTML(){
+  const t=TRENDS.filter(x=>x.cat!=='no').sort((a,b)=>b.score-a.score).slice(0,5);
+  return`<p class="muted" style="margin:0">${WEEK_LABEL}. Brand Marketing, Communications and Social Media.</p>
+  <p style="margin-top:10px"><b>In short:</b> lead with student voices during finals, publish one research video, and be ready for the Early Decision day. Stop posting links with no photo or video on Facebook, because those get the least engagement.</p>
+  <h3>Top 5 trends that fit our brand</h3><ol>${t.map(x=>`<li><b>${x.name}</b> (${x.score} out of 100, ${x.plat.join(' and ')}). Best time: ${x.win.replace(/\.$/,'')}.</li>`).join('')}</ol>
+  <h3>What peer universities are doing</h3><ul>${COMP.slice(0,4).map(c=>`<li><b>${c.n}:</b> ${c.inn} <i>For us:</i> ${c.learn}</li>`).join('')}</ul>
+  <h3>Opportunities</h3><ul><li>Year in review season, December 14 to 22: a photo dump plus checked “Wrapped” numbers.</li><li>A weekly alumni question on Threads. Little effort, lots of replies.</li><li>Music and science stories that pair Eastman with optics or URMC. No peer can copy these.</li></ul>
+  <h3>Planned this week</h3><ul>${weekItems().filter(c=>c.status!=='Published').slice(0,8).map(c=>`<li>${fmtD(c.date)}: <b>${esc(c.title)}</b> (${c.plat}, ${c.status.toLowerCase()})</li>`).join('')}</ul>
+  <h3>Dates to plan for</h3><ul>${EVENTS.slice(1,6).map(e=>`<li><b>${fmtD(e[0])}:</b> ${e[1]}</li>`).join('')}</ul>
+  <h3>Next week</h3><ol><li>Post the finals videos with 3 student creators.</li><li>Publish the laser fusion video after the researcher approves it.</li><li>Finish the Early Decision kit once Admissions confirms the date.</li><li>Try the first Threads alumni question on Friday.</li><li>Replace link-only Facebook posts with photos or video.</li></ol>`}
+function bindWeek(){
+  $$('[data-brief]').forEach(b=>b.onclick=()=>toStudio(trendToBrief(TRENDS.find(x=>x.id===b.dataset.brief))));
+  $$('[data-ed]').forEach(b=>b.onclick=()=>toStudio({obj:'Increase applications',aud:'Prospective students',cat:'admissions',dept:'Admissions',tone:'Warm and curious',topic:'Welcome to Rochester: celebrating our newly admitted Early Decision students',plats:['Instagram','TikTok'],res:['Design team','Student creators'],auto:1}));
+  $$('[data-check]').forEach(b=>b.onclick=()=>toGuardian({text:'BREAKING!!! Rochester scientists have solved fusion energy with the world’s most powerful laser! Watch our new video to see how UR is creating limitless clean energy for everyone. Link in bio #fusion #science #UR',plat:'YouTube',auto:1,from:'Laser fusion in 60 seconds (draft caption)'}));
+  $('#dcopy').onclick=()=>copy($('#dbody').innerText);
+  if($('#ddl'))$('#ddl').onclick=async()=>{const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Weekly Marketing Report</title><style>body{font:16px/1.55 system-ui;max-width:780px;margin:40px auto;padding:0 20px;color:#0d1530}h1,h3{color:#001E5F}h3{border-top:2px solid #001E5F;padding-top:10px}.muted{color:#55607a}</style></head><body><h1>Weekly Marketing Report</h1>${$('#dbody').innerHTML}</body></html>`;try{await DL.save({filename:'rochester-weekly-report-2026-12-07.html',data:new Blob([html],{type:'text/html'})})}catch(e){toast('Download cancelled')}};
+  if($('#dai'))$('#dai').onclick=async e=>{const b=e.currentTarget;busy(b,1);const t=await ask(`Write a 100 word summary for the University of Rochester Director of Brand Marketing from this weekly report. Say what matters and what to decide. Do not invent numbers. ${RULES}\n\n${$('#dbody').innerText}`);busy(b,0);if(t)$('#dsum').innerHTML=`<div class="card tint" style="margin-bottom:12px"><h3>Summary for the Director</h3><p>${esc(clean(t))}</p></div>`};
+}
+
+/* ---------- 2. Trends ---------- */
+let tCat='all',tPlat='All';
+const trendToBrief=t=>({obj:t.pillar==='research'?'Build awareness of research':t.pillar==='alumni'?'Engage alumni and donors':t.pillar==='admissions'?'Increase applications':'Strengthen student community',aud:/Prospective/.test(t.aud)?'Prospective students':/Alumni/.test(t.aud)?'Alumni and donors':/public/.test(t.aud)?'General public':'Current students',cat:t.pillar,dept:t.pillar==='research'?'Hajim School of Engineering and Applied Sciences':'University Communications',tone:'Warm and curious',topic:t.name.replace(/[“”]/g,''),plats:t.plat.slice(0,3),res:['Smartphone video only','Student creators'],auto:1});
+function vTrends(){
+  const list=TRENDS.filter(t=>(tCat==='all'||t.cat===tCat)&&(tPlat==='All'||t.plat.includes(tPlat)));const cnt=c=>TRENDS.filter(t=>t.cat===c).length;
+  return head('Trend Intelligence',`${cnt('high')} of this week’s ${TRENDS.length} trends are a strong fit for the University. Each one is scored out of 100 for how well it fits our brand and audiences, not just how viral it is.`,`${savingChip('trend')}${AI?'<button id="trendai" class="sm">Re-score with live AI</button>':''}`)+
+  `<div class="flag g" style="margin-bottom:12px">Like a trend to save it with its full analysis. ${SAVED.length?`You have saved <b>${SAVED.length}</b>. <a href="#saved">See saved trends</a>`:'Saved trends appear under <b>Saved trends</b> in the menu.'}</div>`+
+  `<div class="tabs" id="tcat">${[['all','All '+TRENDS.length],['high','Strong fit '+cnt('high')],['explore','Worth testing '+cnt('explore')],['no','Skip it '+cnt('no')]].map(([k,l])=>`<button data-k="${k}" class="${tCat===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="tabs" id="tplat">${['All',...PLATFORMS].map(p=>`<button data-k="${p}" class="sm ${tPlat===p?'on':''}">${p}</button>`).join('')}</div>
+  <div class="grid">${list.map(t=>`<article class="card trend"><div><div class="row">${chipCat(t.cat)}${t.plat.map(p=>`<span class="chip">${p}</span>`).join('')}<span class="chip">${PILLARS[t.pillar][0]}</span></div>
+   <h2 style="margin:8px 0 4px">${t.name}</h2><p>${t.desc}</p>${t.why?`<p class="small"><b>Live AI says:</b> ${esc(clean(t.why))}</p>`:''}
+   <div class="kv"><div><span>How fast it is growing</span>${t.growth}</div><div><span>How long it will last</span>${t.life}</div><div><span>Who it reaches</span>${t.aud}</div><div><span>Best time to post</span>${t.win}</div></div>
+   <details ${t.cat==='high'?'open':''}><summary>How to do it, and the risks</summary><div class="kv"><div><span>What to make</span>${t.exec}</div><div><span>Risks to watch</span>${t.risk}</div><div><span>Example opening line</span>${t.hook}</div><div><span>Source</span><a href="${t.src}" target="_blank" rel="noopener">See live posts on ${t.plat[0]}</a></div></div></details></div>
+   <div style="display:flex;flex-direction:column;align-items:center;gap:8px">${ring(t.score)}<span class="small muted">Fit score</span>${t.cat!=='no'?`${likeBtn(t)}<button class="sm" data-tb="${t.id}" style="width:100%">Create a brief</button><button class="sm" data-ask="Give me 5 ideas for the trend: ${esc(t.name.replace(/[“”]/g,''))}" style="width:100%">More ideas</button>`:''}</div></article>`).join('')||'<p class="muted">No trends match these filters.</p>'}</div>
+  <p class="sample">Growth figures are sample data. The source links open live searches on each platform so you can check what is happening now.</p>`;
+}
+function bindTrends(){
+  $('#tcat').onclick=e=>{const k=e.target.dataset.k;if(k){tCat=k;render()}};
+  $('#tplat').onclick=e=>{const k=e.target.dataset.k;if(k){tPlat=k;render()}};
+  $$('[data-tb]').forEach(b=>b.onclick=()=>toStudio(trendToBrief(TRENDS.find(x=>x.id===b.dataset.tb))));
+  $$('[data-like]').forEach(b=>b.onclick=()=>toggleSave(b.dataset.like));
+  if($('#trendai'))$('#trendai').onclick=async e=>{const b=e.currentTarget;busy(b,1);const t=await ask(`You are a senior brand strategist for the University of Rochester (motto Meliora, "ever better"). Re-score these social trends for how well they fit the University, not for virality. For each give id, score 0 to 100, cat (high, explore or no) and one plain sentence why. ${RULES} Reply ONLY JSON {"items":[{"id":"","score":0,"cat":"","why":""}]}\n${JSON.stringify(TRENDS.map(({id,name,desc,plat,risk})=>({id,name,desc,plat,risk})))}`);busy(b,0);
+   const j=parseJSON(t);if(!j||!j.items){toast('Could not read the new scores');return}
+   j.items.forEach(i=>{const tr=TRENDS.find(x=>x.id===i.id);if(tr&&Number.isFinite(+i.score)){tr.score=Math.max(0,Math.min(100,Math.round(+i.score)));if(['high','explore','no'].includes(i.cat))tr.cat=i.cat;tr.why=String(i.why||'')}});TRENDS.sort((a,b)=>b.score-a.score);render();toast('Trends re-scored')};
+}
+
+/* ---------- 3. Competitors ---------- */
+function vCompetitors(){
+  const er=COMP.map(c=>[c.n.replace('University of ','').replace(' University',''),c.er]).concat([['Rochester (us)',4.1]]).sort((a,b)=>b[1]-a[1]);
+  return head('Competitor Intelligence','Peer universities win with size and school spirit. Rochester can win by showing its science working and by telling music and medicine stories that no one else can tell.',savingChip('comp'))+
+  `<div class="grid g2"><div class="card"><h2>Engagement rate, last 30 days</h2><p class="small muted" style="margin-top:-6px">The share of people who liked, commented, shared or saved a post</p>${er.map(r=>`<div class="brow"><span>${r[0]}</span><div class="bar ${r[0].startsWith('Rochester')?'hl':''}"><i style="width:${r[1]/4.5*100}%"></i></div><b>${r[1]}%</b></div>`).join('')}</div>
+  <div class="card tint"><h2>What Rochester can learn from this</h2><ol style="padding-left:1.2em;margin:0">
+   <li><b>Show it, do not announce it.</b> Carnegie Mellon films robots working. We should film the OMEGA laser, our optics labs and URMC devices working. One video a week.</li>
+   <li><b>Use what only we have.</b> The Eastman School of Music next to world class science and medicine. One music and science story a month.</li>
+   <li><b>Be close, not big.</b> Michigan wins on size. We win on small classes and professors who know students by name.</li>
+   <li><b>Own “snow plus science”.</b> Syracuse made snow part of its identity. We can add the science behind it.</li>
+   <li><b>Pay student creators.</b> Northwestern’s student-made content feels real. Six paid creators with one editor.</li>
+   <li><b>Back the feeling with proof.</b> Pair year end emotion with checked numbers for donors.</li></ol></div></div>
+  <div class="grid g3" style="margin-top:16px">${COMP.map((c,i)=>`<article class="card" style="display:flex;flex-direction:column"><div class="row between"><h2 style="margin:0">${c.n}</h2><span class="chip">${c.er}% engagement</span></div><p class="small muted">About ${c.f} followers in total</p>
+   <div class="kv" style="grid-template-columns:1fr"><div><span>What works best for them</span>${c.top}</div><div><span>Topics they repeat</span><span class="row" style="margin-top:2px">${c.themes.map(t=>`<span class="chip">${t}</span>`).join('')}</span></div><div><span>How they use each platform</span>${c.plat}</div><div><span>What gets engagement</span>${c.eng}</div><div><span>Smartest idea</span>${c.inn}</div><div><span>What they are missing</span>${c.gap}</div></div>
+   <div class="flag g" style="margin-top:12px"><b>Our move:</b> ${c.learn}</div><div style="margin-top:auto;padding-top:8px"><button class="sm pri-btn" data-cb="${i}">Turn this into a brief</button></div></article>`).join('')}</div>
+  <p class="sample">Follower counts and engagement rates are sample estimates for this prototype. The topics describe each school’s widely visible public content. A social listening tool such as Sprout Social or Brandwatch would supply live numbers.</p>`;
+}
+function bindCompetitors(){$$('[data-cb]').forEach(b=>b.onclick=()=>{const c=COMP[+b.dataset.cb];toStudio({obj:'Build awareness of research',aud:'Prospective students',cat:c.cat,dept:'University Communications',tone:'Warm and curious',topic:c.brief,plats:['Instagram','TikTok','LinkedIn'],res:['Smartphone video only','Student creators'],auto:1})})}
+
+/* ---------- 4. Content Studio ---------- */
+const SOPT={obj:['Increase applications','Build awareness of research','Engage alumni and donors','Drive event attendance','Strengthen student community'],aud:['Prospective students','Parents and families','Current students','Alumni and donors','General public','Media','Faculty and researchers'],cat:Object.keys(PILLARS),dept:['University Communications','Hajim School of Engineering and Applied Sciences','Eastman School of Music','URMC and the School of Medicine and Dentistry','School of Arts and Sciences','Simon Business School','Warner School of Education','Admissions','Athletics'],tone:['Warm and curious','Confident and inspiring','Playful','Thoughtful','Clear and direct'],res:['Smartphone video only','Student creators','Full video crew','Design team','Photo archive','Faculty available for interviews']};
+const STUDIO_DEF={obj:SOPT.obj[0],aud:SOPT.aud[0],cat:'research',dept:SOPT.dept[1],tone:SOPT.tone[0],res:[SOPT.res[0],SOPT.res[1]],plats:['Instagram','TikTok','LinkedIn'],topic:'Undergraduates helping build sensors that can spot disease from a person’s breath'};
+function vStudio(){
+  const st={...STUDIO_DEF,...store.get('studio',{}),...(HAND.studio||{})};
+  const sel=(id,arr,v,lab)=>`<div><label for="s-${id}">${lab}</label><select id="s-${id}">${(arr.includes(v)?arr:[v,...arr]).map(a=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(id==='cat'?PILLARS[a][0]:a)}</option>`).join('')}</select></div>`;
+  return head('Content Studio','Fill in the basics and get a ready to use brief. Each platform gets its own idea, because a LinkedIn post and a TikTok should not be the same thing.',savingChip('brief'))+
+  `<form class="card tint" id="sform"><div style="margin-bottom:12px"><label for="s-topic">What is the story?</label><input id="s-topic" value="${esc(st.topic)}"></div>
+   <div class="form">${sel('obj',SOPT.obj,st.obj,'Goal')}${sel('aud',SOPT.aud,st.aud,'Audience')}${sel('cat',SOPT.cat,st.cat,'Content type')}${sel('dept',SOPT.dept,st.dept,'Department')}${sel('tone',SOPT.tone,st.tone,'Tone')}</div>
+   <div class="grid g2" style="margin-top:12px"><fieldset style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600;margin-bottom:6px">Platforms</legend><div class="row">${PLATFORMS.map(p=>`<label class="chip" style="font-size:14px;min-height:36px;cursor:pointer;margin:0"><input type="checkbox" name="pl" value="${p}" ${st.plats.includes(p)?'checked':''} style="width:auto;min-height:0">${p}</label>`).join('')}</div></fieldset>
+   <fieldset style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600;margin-bottom:6px">What we have to work with</legend><div class="row">${SOPT.res.map(p=>`<label class="chip" style="font-size:14px;min-height:36px;cursor:pointer;margin:0"><input type="checkbox" name="rs" value="${p}" ${st.res.includes(p)?'checked':''} style="width:auto;min-height:0">${p}</label>`).join('')}</div></fieldset></div>
+   <div class="row" style="margin-top:14px"><button class="pri-btn" id="sgo" type="submit">Create the brief</button></div></form><div id="sout" style="margin-top:16px"></div>`;
+}
+const studioState=()=>({obj:$('#s-obj').value,aud:$('#s-aud').value,cat:$('#s-cat').value,dept:$('#s-dept').value,tone:$('#s-tone').value,topic:$('#s-topic').value.trim()||'A day in the life of a Rochester student',plats:$$('input[name=pl]:checked').map(i=>i.value),res:$$('input[name=rs]:checked').map(i=>i.value)});
+function localBrief(s){
+  const T=s.topic.replace(/\.$/,''),low=T.charAt(0).toLowerCase()+T.slice(1),stu=s.res.includes('Student creators'),crew=s.res.includes('Full video crew');
+  const who=s.cat==='research'?'the researchers and students doing the work':s.cat==='alumni'?'the alumni behind it':s.cat==='faculty'?'the professor and their students':s.cat==='admissions'?'our newest students':'the students who live it';
+  const ctaGoal={'Increase applications':'Plan your visit or start your application. Link in bio.','Build awareness of research':'Follow for more Rochester research, one minute at a time.','Engage alumni and donors':'Tell us your Rochester story in the comments.','Drive event attendance':'Save the date and RSVP. Link in bio.','Strengthen student community':'Tag a friend who needs to see this.'}[s.obj];
+  const P={
+   Instagram:{fmt:'A 30 second Reel, then a 6 slide carousel two days later',hook:`What does this really look like up close? We went to find out.`,cap:`${T}.\n\nWe spent a day with ${who}. Here is what we saw.\n\n${ctaGoal}`,script:['0 to 3 seconds: the most surprising shot first, with the opening line on screen','3 to 12 seconds: one person says, in their own words, why it matters','12 to 25 seconds: hands at work, quick cuts, real sound','25 to 30 seconds: the result, then the call to action on screen'],vis:'Natural light, phone or handheld camera, captions on screen, Dandelion Yellow only for text highlights',cta:ctaGoal,dist:'Post as a collab with the department account and the student featured. Share to Stories with a link sticker. Pin it for a week.',met:'Saves and shares, people still watching at 3 seconds, profile visits'},
+   TikTok:{fmt:'A 20 to 40 second video filmed on a phone, talking to camera',hook:`Nobody believes me when I tell them what we do here. So here is proof.`,cap:`${T}. Ask us anything 👇 #UofRochester #Meliora`,script:['The opening line in the first 2 seconds, face to camera','Show the one detail that makes people say “wait, what?”','Explain it in 3 simple steps','End with a question so people comment'],vis:stu?'Filmed by a student creator. Real, not polished. Use sounds from the TikTok commercial library only.':'Phone video, real sound, very few graphics',cta:'Comment your question and we will answer it in a video',dist:'Post from the University account. Ask the student to duet it. Answer the best comments with video replies.',met:'How long people watch, how many finish it, comments per 1,000 views'},
+   LinkedIn:{fmt:'A personal post written by a professor or alum, with a 5 page slide document',hook:`Most people think ${s.cat==='research'?'real research starts in graduate school':'college is mostly lectures'}. At Rochester, that is not what I see.`,cap:`${T}.\n\nWhat I see every week: ${who} solving real problems.\n\n3 things I have learned:\n1. [lesson one]\n2. [lesson two]\n3. [lesson three]`,script:['Page 1: the problem','Page 2: who is working on it','Page 3: how they do it, in one simple picture','Page 4: what has happened so far, with the source','Page 5: what comes next and how to get involved'],vis:'Clean navy and white pages, one idea per page, sources at the bottom',cta:'Follow the University of Rochester for more stories like this',dist:'The professor or alum posts first from their own account. The University page reshares it with a comment the next morning.',met:'Reach among alumni and employers, reshares, clicks to the full story'},
+   Facebook:{fmt:'A 60 to 90 second video with a longer story in the caption',hook:`Parents and alumni, this is what is happening on campus this week.`,cap:`${T}. Meet ${who}. What would you ask them? Tell us in the comments.`,script:['Start with people, not buildings','Add a family or alumni connection','Show the work and why it matters','Invite people to the full story or an event'],vis:'Square video with captions on, warm color',cta:'Read the full story on rochester.edu',dist:'Post to the main page, then share in alumni and parent groups',met:'Views, shares, link clicks, how positive the comments are'},
+   YouTube:{fmt:'One Short under 60 seconds, plus a 4 to 6 minute video',hook:`We spent a week with ${who}.`,cap:`${T} | University of Rochester. Sources and credits below.`,script:['Open on the most visual moment','Title','Part 1: the question','Part 2: the work, with interviews','Part 3: what it means and what is next','End screen with related videos'],vis:crew?'Two camera interview, close up shots, music from Eastman student composers':'Phone footage plus one interview. Keep it under 3 minutes.',cta:'Subscribe and watch the full series',dist:'Add it to a playlist, put it on the news story page, and cut extra Shorts from it',met:'Average watch time, percent of video watched, new subscribers'},
+   Threads:{fmt:'A short question with one photo',hook:`Honest question: what would you ask ${who}?`,cap:`${T}. Reply with your question and we will get real answers.`,script:['Post the question','Reply to 5 to 10 of the best answers','Share the team’s answers in a follow up post'],vis:'One real photo, no graphics',cta:'Reply with your question',dist:'Share the question in an Instagram Story too',met:'Replies, reposts, new followers'}};
+  return{concept:`Tell “${T}” through ${who}, not through a press release. Real people, real places, one clear reason to care. The goal is to ${s.obj.toLowerCase()} among ${s.aud.toLowerCase()}.`,hook:P[s.plats[0]].hook,plats:s.plats.map(p=>({name:p,...P[p]})),
+   metrics:[`Main measure: ${({'Increase applications':'applications started and inquiry forms from social links','Build awareness of research':'reach among people who do not follow us yet, and visits to the story page','Engage alumni and donors':'alumni engagement and visits to the giving page','Drive event attendance':'RSVPs and check-ins from social links','Strengthen student community':'comments, shares and posts made by students'})[s.obj]}`,'Also track: engagement rate compared with each platform’s average, saves and shares','Brand health: how positive the comments are'],
+   notes:['Check every fact and quote with the department','Get a signed release from everyone on camera','Run the final caption through Brand Guardian']};
+}
+let BRIEF=null,BSTATE=null;
+function renderBrief(b,s){
+  BRIEF=b;BSTATE=s;
+  $('#sout').innerHTML=`<div class="card brief"><div class="row between"><div><h2 style="margin:0">Brief: ${esc(s.topic)}</h2><span class="small muted">Ready in seconds. This usually takes about 90 minutes to write by hand.</span></div><div class="row"><button class="sm" id="bcopy">Copy brief</button></div></div>
+  <h3>The big idea</h3><p>${esc(clean(b.concept))}</p><h3>Opening line</h3><p>${esc(clean(b.hook))}</p>
+  <h3>One plan per platform</h3><div class="tabs" id="btabs">${b.plats.map((p,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${esc(p.name)}</button>`).join('')}</div><div id="bplat"></div>
+  <h3>How we will know it worked</h3><ul>${b.metrics.map(m=>`<li>${esc(clean(m))}</li>`).join('')}</ul>
+  <h3>Before it goes live</h3><ul>${(b.notes||[]).map(m=>`<li>${esc(clean(m))}</li>`).join('')}</ul></div>`;
+  const show=i=>{const p=b.plats[i];$('#bplat').innerHTML=`<div class="kv"><div><span>Format</span>${esc(clean(p.fmt))}</div><div><span>Opening line</span>${esc(clean(p.hook))}</div><div><span>Look and feel</span>${esc(clean(p.vis))}</div><div><span>Call to action</span>${esc(clean(p.cta))}</div><div><span>How to share it</span>${esc(clean(p.dist))}</div><div><span>What to measure</span>${esc(clean(p.met))}</div></div>
+   <div style="margin-top:12px"><span class="small muted" style="font-weight:600">Caption</span><div class="card tint out">${esc(clean(p.cap))}</div></div>
+   <div style="margin-top:12px"><span class="small muted" style="font-weight:600">Script or storyboard</span><ol>${(p.script||[]).map(x=>`<li>${esc(clean(x))}</li>`).join('')}</ol></div>
+   <div class="row"><button class="sm pri-btn" id="bguard">Check this caption with Brand Guardian</button></div>`;
+   $$('#btabs button').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+   $('#bguard').onclick=()=>toGuardian({text:clean(p.hook)+'\n\n'+clean(p.cap),plat:p.name,auto:1,from:`${s.topic} (${p.name})`});
+};
+  show(0);$('#btabs').onclick=e=>{if(e.target.dataset.i)show(+e.target.dataset.i)};
+  $('#bcopy').onclick=()=>copy(`BRIEF: ${s.topic}\n\nBig idea: ${clean(b.concept)}\nOpening line: ${clean(b.hook)}\n\n`+b.plats.map(p=>`${p.name.toUpperCase()}\nFormat: ${clean(p.fmt)}\nOpening line: ${clean(p.hook)}\nCaption: ${clean(p.cap)}\nScript: ${(p.script||[]).map(clean).join(' | ')}\nLook and feel: ${clean(p.vis)}\nCall to action: ${clean(p.cta)}\nHow to share: ${clean(p.dist)}\nMeasure: ${clean(p.met)}`).join('\n\n')+`\n\nHow we will know it worked:\n${b.metrics.map(clean).join('\n')}`);
+
+}
+async function runBrief(){const s=studioState();if(!s.plats.length){toast('Pick at least one platform');return}store.set('studio',s);HAND.studio=null;const b=$('#sgo');let brief=null;
+  if(AI){busy(b,1);$('#sout').innerHTML='<div class="card tint"><span class="spin"></span> Writing a different plan for each platform.</div>';
+   const t=await ask(`You are a senior social media strategist at the University of Rochester. Brand line: "${BRAND.oneLiner}" Motto: Meliora. Write a content brief from these inputs: ${JSON.stringify(s)}. Each platform must get a DIFFERENT idea that fits how people use that platform. Do not invent statistics, awards or quotes; write [checked number] or [quote] where they are needed. ${RULES} Reply ONLY JSON: {"concept":"","hook":"","plats":[{"name":"","fmt":"","hook":"","cap":"","script":[""],"vis":"","cta":"","dist":"","met":""}],"metrics":[""],"notes":[""]}`);
+   busy(b,0);const j=parseJSON(t);if(j&&j.plats&&j.plats.length)brief=j}
+  renderBrief(brief||localBrief(s),s);$('#sout').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function bindStudio(){$('#sform').onsubmit=e=>{e.preventDefault();runBrief()};if(HAND.studio&&HAND.studio.auto){runBrief()}else if(BRIEF&&BSTATE)renderBrief(BRIEF,BSTATE)}
+
+/* ---------- 5. Brand Guardian ---------- */
+const GSAMPLE='OMG!!! Rochester scientists have discovered a revolutionary cure for cancer that will change medicine forever!!! Our research is the best in the world. Hey guys, come check out the insane new lab, its open to everyone this weekend. Link in bio #science #UR #research #lab #cancer #cure #breakthrough #college #university #rochester #science';
+function vGuardian(){
+  const h=HAND.guardian;const d=h?h.text:store.get('gdraft',GSAMPLE);const plat=h?h.plat:store.get('gplat','Instagram');
+  return head('Brand Guardian','Paste a draft and get a score, the problem words highlighted, and a fixed version. It checks against the University’s published brand and style guides. Your team always makes the final call.',savingChip('review'))+
+  `${h&&h.from?`<div class="flag g" style="margin-bottom:12px">Checking: <b>${esc(h.from)}</b></div>`:''}
+  <div class="grid g2"><div class="card tint"><label for="g-text">Your draft</label><textarea id="g-text">${esc(d)}</textarea>
+   <div class="form" style="margin-top:10px"><div><label for="g-plat">Platform</label><select id="g-plat">${PLATFORMS.map(p=>`<option ${p===plat?'selected':''}>${p}</option>`).join('')}</select></div><div><label for="g-file">Or upload a text file</label><input type="file" id="g-file" accept=".txt,.md,text/plain"></div></div>
+   <div class="row" style="margin-top:12px"><button class="pri-btn" id="g-go">Check this draft</button><button id="g-clear">Clear</button><button id="g-sample">Load a bad example</button></div>
+   <div id="g-marked" style="margin-top:14px"></div>
+   <details style="margin-top:14px"><summary class="small" style="cursor:pointer;font-weight:600">What it checks against</summary><ul class="small"><li>Brand line: “${BRAND.oneLiner}”</li><li>${BRAND.style}</li><li>Colors: ${BRAND.colors}</li><li>Motto: ${BRAND.motto}</li>${BRAND.links.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul><p class="small muted">Grammar, accessibility and inclusive language checks follow general best practice. They are not official University policy.</p></details></div>
+   <div id="g-out"><div class="card"><h2>How it works</h2><ol style="padding-left:1.2em;margin:0"><li>Paste a draft, or send one from the Content Studio.</li><li>Problem words are highlighted in your draft: <mark class="high">red</mark> is serious, <mark class="med">orange</mark> needs a fix, <mark class="low">blue</mark> is worth a look.</li><li>You get a score out of 100, the reason for each flag, and a fixed version.</li><li>Copy the fixed version. A person on the team gives the final OK.</li></ol><p class="small muted" style="margin-top:10px">A bad example is loaded. Select <b>Check this draft</b> to see it work.</p></div></div></div>`;
+}
+const RX=[
+ {re:/\b(cures?|cured|revolutionar\w*|breakthrough|guarantee\w*|proves?|proven|forever|world'?s first|world’s first|best in the world|world’s most powerful|#1|number one|solved|limitless)\b/gi,sev:'high',area:'Claims we cannot back up',msg:w=>`Big claims: ${w}. If a reporter or scientist asks for proof, we need to have it.`,fix:'Use careful words like “may help” or “early results show”, link the study, and get research communications to sign off.'},
+ {re:/\b(omg|lol|insane|crazy|literally|breaking)\b/gi,sev:'med',area:'Brand voice',msg:w=>`Hype or slang: ${w}. Our voice is curious and confident, not loud.`,fix:'Swap in a real detail, like “the new imaging lab, where microscopes can see single cells.”'},
+ {re:/\b(hey guys|you guys|guys)\b/gi,sev:'med',area:'Inclusive language',msg:()=>'“Guys” leaves some people out.',fix:'Use “everyone” or “folks”, or just speak to the reader.'},
+ {re:/\b(lame|dumb|crippl\w*|tone[- ]deaf)\b/gi,sev:'med',area:'Inclusive language',msg:w=>`Words that can hurt people with disabilities: ${w}.`,fix:'Choose a more exact word.'},
+ {re:/(#UR\b|\bUR\b|\bU of R\b)/g,sev:'low',area:'Consistent naming',msg:w=>`Short names like ${w} can confuse people outside the University.`,fix:'Say “University of Rochester” the first time. Check the style guide for approved short names and hashtags.'},
+ {re:/\bits (?=open|a |the |new|time)/gi,sev:'med',area:'Grammar',msg:()=>'“its” should be “it’s” here (it is).',fix:'Change to “it’s”.'}];
+function localReview(txt,plat){
+  const F=[],ok=[],marks={};
+  RX.forEach(r=>{const m=[...new Set((txt.match(r.re)||[]).map(x=>x.trim()))];if(m.length){F.push({sev:r.sev,area:r.area,msg:r.msg(m.join(', ')),fix:r.fix});m.forEach(x=>marks[x.toLowerCase()]=r.sev)}});
+  if(/\b(cancer|disease|patients?|treatment)\b/i.test(txt)&&/\b(cure|heal|eliminat)/i.test(txt))F.push({sev:'high',area:'Risk to reputation',msg:'A health claim about a cure could give patients false hope and draw criticism in the news.',fix:'Send it to URMC communications. Say what stage the study is at, for example “in early lab studies.”'});
+  if(/\b(fusion)\b/i.test(txt)&&/\b(solved|limitless)\b/i.test(txt))F.push({sev:'high',area:'Risk to reputation',msg:'Saying fusion is “solved” would be corrected by scientists and reporters within hours.',fix:'Describe the real step forward and what is still ahead. Have the researcher approve the wording.'});
+  const ex=(txt.match(/!/g)||[]).length;if(ex>2){F.push({sev:'med',area:'Brand voice',msg:`${ex} exclamation marks make it sound like an ad.`,fix:'Use one at most.'});(txt.match(/!+/g)||[]).forEach(x=>marks[x]='med')}
+  const tags=txt.match(/#\w+/g)||[];const dup=tags.map(t=>t.toLowerCase()).filter((t,i,a)=>a.indexOf(t)!==i);if(dup.length)F.push({sev:'low',area:'Grammar',msg:'Repeated hashtags: '+[...new Set(dup)].join(' '),fix:'Remove the repeats.'});
+  const lim={Instagram:[2200,5],TikTok:[2200,5],LinkedIn:[3000,3],Facebook:[63206,2],YouTube:[5000,3],Threads:[500,1]}[plat];
+  if(tags.length>lim[1])F.push({sev:'low',area:'Fits the platform',msg:`${tags.length} hashtags. About ${lim[1]} works best on ${plat}.`,fix:'Keep the most specific ones and drop broad ones like #college.'});
+  if(txt.length>lim[0])F.push({sev:'high',area:'Fits the platform',msg:`${txt.length} characters is over the ${plat} limit of ${lim[0]}.`,fix:'Shorten it.'});
+  if(plat!=='Instagram'&&plat!=='TikTok'&&/link in bio/i.test(txt)){F.push({sev:'med',area:'Fits the platform',msg:`“Link in bio” does not work on ${plat}.`,fix:plat==='YouTube'?'Put the link in the description.':'Put the link in the post.'});marks['link in bio']='med'}
+  if(/\b(photo|video|image|reel|carousel)\b/i.test(txt))F.push({sev:'low',area:'Accessibility',msg:'This post includes media. People using screen readers need a description.',fix:'Add alt text for images and captions for video.'});
+  if(!/rochester/i.test(txt))F.push({sev:'low',area:'Consistent naming',msg:'The University is not named.',fix:'Mention the University of Rochester at least once.'});
+  const words=txt.split(/\s+/).filter(Boolean),sents=txt.split(/[.!?]+/).filter(s=>s.trim().length>2);
+  const syl=w=>{w=w.toLowerCase().replace(/[^a-z]/g,'');if(w.length<=3)return 1;return(w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'').match(/[aeiouy]{1,2}/g)||[1]).length};
+  const fk=words.length?Math.round(206.835-1.015*(words.length/Math.max(1,sents.length))-84.6*(words.reduce((a,w)=>a+syl(w),0)/words.length)):0;
+  if(fk<50)F.push({sev:'med',area:'Easy to read',msg:`Reading ease score is ${fk}. That is hard going for a social feed.`,fix:'Use shorter sentences and everyday words. Aim for 60 or higher.'});else ok.push(`Easy to read (reading ease ${fk}).`);
+  if(!F.some(f=>f.area==='Claims we cannot back up'))ok.push('No claims that need proof.');
+  if(!F.some(f=>f.area==='Inclusive language'))ok.push('Inclusive language.');
+  const w={high:18,med:9,low:4};const sc=Math.max(5,100-F.reduce((a,f)=>a+w[f.sev],0));
+  let rev=txt.replace(/!+/g,'.').replace(/\b(OMG|BREAKING)\.?\s*/gi,'').replace(/\bhey guys,?\s*/gi,'').replace(/\binsane\s+/gi,'').replace(/\bhave discovered a revolutionary cure for cancer that will change medicine forever\b/gi,'are testing a new way to find cancer earlier. The work is in early lab studies').replace(/\bhave solved fusion energy\b/gi,'took an important step in fusion research').replace(/\bthe world’s most powerful laser\b/gi,'the OMEGA laser').replace(/\bcreating limitless clean energy for everyone\b/gi,'working toward clean energy').replace(/Our research is the best in the world\.?/gi,'').replace(/\bits open\b/gi,'it’s open').replace(/\bcome check out\b/gi,'visit').replace(/(?<!#)\bUR\b/g,'the University of Rochester');
+  if(plat==='YouTube')rev=rev.replace(/Link in bio/gi,'Link in the description');
+  const keep=[...new Set(tags.map(t=>t.toLowerCase()))].filter(t=>!/#(college|university|ur|cure|breakthrough)$/.test(t)).slice(0,lim[1]);
+  rev=rev.replace(/#\w+/g,'').replace(/\s{2,}/g,' ').replace(/\s+\./g,'.').replace(/\.\s*\./g,'.').replace(/\.\s+([a-z])/g,(m,c)=>'. '+c.toUpperCase()).trim();rev=rev.charAt(0).toUpperCase()+rev.slice(1);if(!/[.?!]$/.test(rev))rev+='.';if(!/rochester/i.test(rev))rev='At the University of Rochester, '+rev.charAt(0).toLowerCase()+rev.slice(1);rev+=keep.length?'\n\n'+keep.join(' '):'';
+  return{score:sc,flags:F,ok,revision:rev,marks,summary:sc>=80?'Almost ready. A few small fixes.':sc>=55?'Needs changes before it is approved.':'Do not post this yet. Fix the claims and get them checked.'};
+}
+function markText(txt,marks){const keys=Object.keys(marks||{}).filter(Boolean).sort((a,b)=>b.length-a.length);if(!keys.length)return esc(txt);
+  const re=new RegExp('('+keys.map(k=>(/^\w/.test(k)?'(?<!\\w)':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\w$/.test(k)?'(?!\\w)':'')).join('|')+')','gi');return txt.split(re).map((p,i)=>i%2?`<mark class="${marks[p.toLowerCase()]||'med'}">${esc(p)}</mark>`:esc(p)).join('')}
+function renderReview(r,src,txt){
+  const sevC={high:'r',med:'',low:'g'},sevL={high:'Serious',med:'Fix',low:'Worth a look'};
+  $('#g-marked').innerHTML=`<label>Problem words in your draft</label><div class="card out" style="line-height:1.9">${markText(txt,r.marks)}</div>`;
+  const areas=['Brand voice','Consistent naming','Grammar','Easy to read','Accessibility','Inclusive language','Risk to reputation','Claims we cannot back up','Fits the platform'];
+  $('#g-out').innerHTML=`<div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap">${ring(r.score)}<div><h2 style="margin:0">Brand score: ${r.score} out of 100</h2><p class="muted">${esc(clean(r.summary))}</p><span class="small muted">Checked by ${src} in seconds</span></div></div>
+  <div class="row" style="margin:12px 0">${areas.map(a=>{const n=r.flags.filter(f=>f.area===a).length;return`<span class="chip ${n?(r.flags.some(f=>f.area===a&&f.sev==='high')?'r':'w'):'g'}">${a}${n?': '+n:' ✓'}</span>`}).join('')}<span class="chip">Logo and colors: designer checks</span></div>
+  <h3>What to fix (${r.flags.length})</h3>${r.flags.map(f=>`<div class="flag ${sevC[f.sev]||''}"><b>${esc(f.area)}</b> <span class="chip ${f.sev==='high'?'r':f.sev==='med'?'w':''}">${sevL[f.sev]||esc(f.sev)}</span><br>${esc(clean(f.msg))}<br><span class="small"><b>How to fix:</b> ${esc(clean(f.fix))}</span></div>`).join('')||'<p class="muted">Nothing to fix.</p>'}
+  ${r.ok&&r.ok.length?`<h3 style="margin-top:12px">What is already good</h3><ul>${r.ok.map(o=>`<li>${esc(clean(o))}</li>`).join('')}</ul>`:''}
+  <h3 style="margin-top:12px">Fixed version</h3><div class="card tint out">${esc(clean(r.revision))}</div>
+  <div class="row" style="margin-top:10px"><button class="sm" id="g-copy">Copy</button><button class="sm" id="g-use">Check the fixed version</button></div>
+  <p class="small muted" style="margin-top:12px">This tool helps; it does not approve. A person on the marketing team gives the final OK.</p></div>`;
+  $('#g-copy').onclick=()=>copy(clean(r.revision));
+  $('#g-use').onclick=()=>{$('#g-text').value=clean(r.revision);store.set('gdraft',$('#g-text').value);runReview($('#g-go'))};
+
+}
+async function runReview(btn){const txt=$('#g-text').value.trim(),plat=$('#g-plat').value;if(!txt){toast('Paste a draft first');return}store.set('gplat',plat);
+  if(AI){busy(btn,1);const t=await ask(`You review social media drafts for the University of Rochester marketing team. Use ONLY these public brand references and never invent University policies: brand line "${BRAND.oneLiner}"; motto ${BRAND.motto}; ${BRAND.style}; colors ${BRAND.colors}. For grammar, accessibility and inclusive language use general best practice. Platform: ${plat}. Each flag's area must be one of: Brand voice, Consistent naming, Grammar, Easy to read, Accessibility, Inclusive language, Risk to reputation, Claims we cannot back up, Fits the platform. In "quote" put the exact words from the draft that cause the problem. ${RULES} Reply ONLY JSON {"score":0,"summary":"","flags":[{"sev":"high|med|low","area":"","quote":"","msg":"","fix":""}],"ok":[""],"revision":""}\nDRAFT:\n"""${txt}"""`);busy(btn,0);const j=parseJSON(t);
+   if(j&&Array.isArray(j.flags)){j.score=Math.max(0,Math.min(100,+j.score||0));j.marks={};j.flags.forEach(f=>{if(f.quote&&txt.toLowerCase().includes(String(f.quote).toLowerCase()))j.marks[String(f.quote).toLowerCase()]=f.sev});renderReview(j,'live AI using the public brand guides',txt);return}}
+  renderReview(localReview(txt,plat),'the built-in brand rules',txt)}
+function bindGuardian(){
+  $('#g-text').oninput=e=>store.set('gdraft',e.target.value);
+  $('#g-clear').onclick=()=>{$('#g-text').value='';store.set('gdraft','');$('#g-marked').innerHTML='';$('#g-text').focus()};
+  $('#g-sample').onclick=()=>{$('#g-text').value=GSAMPLE;$('#g-plat').value='Instagram';store.set('gdraft',GSAMPLE)};
+  $('#g-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>200000){toast('That file is too big. Paste part of it instead.');return}$('#g-text').value=await f.text();toast('Loaded '+f.name)};
+  $('#g-go').onclick=e=>runReview(e.currentTarget);
+  const h=HAND.guardian;HAND.guardian=null;if(h&&h.auto)runReview($('#g-go'));
+}
+
+/* ---------- 6. Performance ---------- */
+const PERF={weeks:['Sep 21','Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30'],
+ er:{Instagram:[3.1,3.3,3.0,3.6,4.1,3.8,3.4,3.6,3.9,4.2,4.4],TikTok:[4.8,5.1,4.4,5.6,6.2,5.0,5.3,5.8,6.1,6.6,7.0],LinkedIn:[2.1,2.0,2.3,2.2,2.4,2.6,2.5,2.4,2.8,2.7,2.9],Facebook:[1.4,1.5,1.3,1.6,2.2,1.4,1.3,1.2,1.3,1.5,1.4],YouTube:[2.6,2.4,2.8,2.5,2.9,2.7,3.0,2.8,3.1,3.0,3.2],Threads:[3.4,3.0,3.6,3.2,3.9,3.5,3.8,4.0,3.7,4.1,4.3]},
+ kpi:[['People reached','2.41M','+12.4%',1],['Times seen','6.8M','+9.1%',1],['Engagement rate','4.1%','+0.6 points',1],['New followers','8,940','+3.2%',1],['Average share of each video watched','46%','+5 points',1],['Shares and saves','38.2K','+21%',1],['Clicks per 100 views','1.3','−0.2',0],['Applications started from social','612','+7%',1]],
+ pillar:[['student',5.6],['community',4.7],['research',4.3],['alumni',3.9],['faculty',3.4],['events',3.1],['admissions',2.6]],
+ platform:[['TikTok',7.0,'312K','Student point of view videos'],['Instagram',4.4,'1.04M','Carousels and Reels'],['Threads',4.3,'88K','Questions'],['YouTube',3.2,'221K','Research Shorts'],['LinkedIn',2.9,'540K','Posts by faculty'],['Facebook',1.4,'205K','Event photo albums']],
+ format:[['Short video made by students',6.8],['Photo carousel',5.2],['Short explainer video',4.6],['Story',3.5],['Long video',3.0],['Single graphic',2.2],['Link post with no media',1.1]]};
+const FMTPERF={'Short video':6.8,'Carousel':5.2,'Story':3.5,'Long video':3.0,'Text post':2.9,'Photo':2.2};
+let perfHL='TikTok',lineRO=null;
+function lineChart(el,series,labels,hl){
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const m={l:36,r:W<520?14:92,t:12,b:26};const mx=Math.ceil(Math.max(...Object.values(series).flat()));const x=i=>m.l+i*(W-m.l-m.r)/(labels.length-1),y=v=>m.t+(H-m.t-m.b)*(1-v/mx);
+   let s='';for(let v=0;v<=mx;v+=mx>6?2:1)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
+   labels.forEach((l,i)=>{const last=i===labels.length-1;if(W<520&&i%2&&!last)return;s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${last?'end':i?'middle':'start'}">${l}</text>`});
+   const ents=Object.entries(series).sort((a,b)=>(a[0]===hl)-(b[0]===hl));ents.forEach(([k,v])=>{const on=k===hl;s+=`<polyline fill="none" stroke="${on?'var(--navy2)':'var(--mute)'}" class="${on?'hlline':''}" stroke-opacity="${on?1:.4}" stroke-width="${on?3.5:1.5}" points="${v.map((p,i)=>x(i)+','+y(p)).join(' ')}"/>`});
+   if(W>=520){const labs=ents.map(([k,v])=>({k,v:v[v.length-1],y:y(v[v.length-1])+4})).sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;const over=labs[labs.length-1].y-(H-m.b);if(over>0)labs.forEach(l=>l.y-=over);labs.forEach(l=>{const on=l.k===hl;s+=`<text x="${W-m.r+8}" y="${l.y}" style="fill:${on?'var(--ink)':'var(--mute)'};font-weight:${on?700:400}">${l.k} ${l.v}%</text>`})}
+   el.innerHTML=s};
+  if(lineRO)lineRO.disconnect();lineRO=new ResizeObserver(draw);lineRO.observe(el);draw();
+}
+const bars=(rows,max,hl=0)=>rows.map((r,i)=>`<div class="brow"><span>${esc(r[0])}</span><div class="bar ${i===hl?'hl':''}"><i style="width:${(r[1]/max*100).toFixed(1)}%"></i></div><b>${r[1]}%</b></div>`).join('');
+function vPerformance(){
+  return head('Performance Intelligence','Videos made by students are winning. Announcements and link posts are not. Here is what the last 30 days show, and what to do about it.',savingChip('perf'))+
+  `<p class="small muted" style="margin:-8px 0 8px">Last 30 days. Changes compare with the 30 days before.</p><div class="kpis">${PERF.kpi.map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><span class="${k[3]?'up':'dn'}">${k[2]}</span></div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><div class="row between"><div><h2 style="margin:0">Engagement rate each week, by platform</h2><p class="small muted">TikTok has climbed from 4.8% to 7.0% since student creators started posting</p></div><div class="tabs" style="margin:0" id="phl">${PLATFORMS.map(p=>`<button class="sm ${p===perfHL?'on':''}" data-p="${p}">${p}</button>`).join('')}</div></div><div class="fig"><svg id="perfline" role="img" aria-label="Weekly engagement rate by platform"></svg></div><p class="small muted">All platforms peaked the week of October 19, when Meliora Weekend posts went out.</p></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Which topics get engagement</h2>${bars(PERF.pillar.map(([k,v])=>[PILLARS[k][0],v]),6)}<p class="small muted">Admissions posts get the least. They read like ads.</p></div>
+  <div class="card"><h2>Which formats get engagement</h2>${bars(PERF.format,7)}<p class="small muted">Student-made video gets about 6 times more engagement than a link post.</p></div></div>
+  <div class="card" style="margin-top:16px"><h2>Platform by platform</h2><div class="scroll"><table><thead><tr><th>Platform</th><th class="n">Engagement</th><th class="n">People reached</th><th>What works there</th><th>Verdict</th></tr></thead><tbody>${PERF.platform.map(p=>`<tr><td><b>${p[0]}</b></td><td class="n">${p[1]}%</td><td class="n">${p[2]}</td><td>${p[3]}</td><td>${p[1]>=4?'<span class="chip g">Do more</span>':p[1]>=2.5?'<span class="chip w">Improve</span>':'<span class="chip r">Rethink</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="grid g3" style="margin-top:16px">
+  <div class="card"><h2 style="color:var(--good)">What worked</h2><ul class="list"><li>Videos made by students got <b>6.8%</b> engagement. Announcement links got 1.1%. People want to hear from students, not from the University.</li><li>Casual photo carousels got the most saves. People like real, unpolished campus life.</li><li>Our 46% average watch time is up 5 points since we started opening videos with a person talking, not a logo.</li></ul></div>
+  <div class="card"><h2 style="color:var(--bad)">What did not work</h2><ul class="list"><li>Admissions posts got 2.6%. Deadline graphics look like ads and people scroll past.</li><li>Facebook link posts with no photo or video got 1.4%, and fewer people see them each month.</li><li>Clicks per 100 views fell to 1.3. Links inside captions are being ignored.</li></ul></div>
+  <div class="card tint"><h2>What to do next</h2><ul class="list">
+   <li>Let current students answer real questions from applicants in the next admissions push.<div class="row" style="margin-top:6px"><button class="sm pri-btn" data-pb="adm">Create a brief</button></div></li>
+   <li>Swap Facebook link posts for photo albums and short videos for parents and alumni.<div class="row" style="margin-top:6px"><button class="sm" data-ask="Give me 5 Facebook post ideas for parents and alumni that use photos or video">Get ideas</button></div></li>
+   <li>Put links in Stories and bios, and track applications started every week.</li>
+   <li>Post one research explainer a week. They get 4.6%, and peer schools are not doing them.<div class="row" style="margin-top:6px"><button class="sm pri-btn" data-pb="res">Create a brief</button></div></li></ul></div></div>
+  <p class="sample">All numbers on this page are sample data for the prototype. Connect your social analytics to show real results.</p>`;
+}
+function bindPerformance(){
+  lineChart($('#perfline'),PERF.er,PERF.weeks,perfHL);$('#phl').onclick=e=>{if(e.target.dataset.p){perfHL=e.target.dataset.p;render()}};
+  $$('[data-pb]').forEach(b=>b.onclick=()=>toStudio(b.dataset.pb==='adm'?{obj:'Increase applications',aud:'Prospective students',cat:'admissions',dept:'Admissions',tone:'Warm and curious',topic:'Current students answer real questions from applicants',plats:['TikTok','Instagram'],res:['Smartphone video only','Student creators'],auto:1}:{obj:'Build awareness of research',aud:'General public',cat:'research',dept:'Hajim School of Engineering and Applied Sciences',tone:'Clear and direct',topic:'Research in 60 seconds: one researcher, one object, one minute',plats:['YouTube','TikTok','Instagram'],res:['Smartphone video only','Faculty available for interviews'],auto:1}));
+}
+
+/* ---------- 7. Saved trends ---------- */
+let SAVED=store.get('savedTrends',['t2','t6']);
+const isSaved=id=>SAVED.includes(id);
+function toggleSave(id){const t=TRENDS.find(x=>x.id===id);if(!t)return;if(isSaved(id)){SAVED=SAVED.filter(x=>x!==id);toast('Removed from Saved')}else{SAVED.unshift(id);toast('Saved. Find it under Saved trends in the menu.')}store.set('savedTrends',SAVED);const y=window.scrollY;render();window.scrollTo(0,y)}
+const likeBtn=t=>`<button class="sm like ${isSaved(t.id)?'on':''}" data-like="${t.id}" aria-pressed="${isSaved(t.id)}" style="width:100%">${isSaved(t.id)?'♥ Saved':'♡ Like and save'}</button>`;
+function vSaved(){
+  const list=SAVED.map(id=>TRENDS.find(t=>t.id===id)).filter(Boolean);
+  return head('Saved trends',list.length?`${list.length} trend${list.length>1?'s':''} your team liked, with the full analysis kept for each. Turn one into a brief, ask for more ideas, or remove it when you are done.`:'Nothing saved yet.',list.length?'<button class="sm" id="scopy">Copy all</button>':'')+
+  (list.length?`<div class="grid">${list.map(t=>`<article class="card trend"><div><div class="row"><span class="chip like on">♥ Saved</span>${chipCat(t.cat)}${t.plat.map(p=>`<span class="chip">${p}</span>`).join('')}<span class="chip">${PILLARS[t.pillar][0]}</span></div>
+   <h2 style="margin:8px 0 4px">${t.name}</h2><p>${t.desc}</p>
+   <div class="kv"><div><span>Best time to post</span>${t.win}</div><div><span>How long it will last</span>${t.life}</div><div><span>Who it reaches</span>${t.aud}</div><div><span>How fast it is growing</span>${t.growth}</div></div>
+   <div class="kv"><div><span>What to make</span>${t.exec}</div><div><span>Risks to watch</span>${t.risk}</div><div><span>Example opening line</span>${t.hook}</div><div><span>Source</span><a href="${t.src}" target="_blank" rel="noopener">See live posts on ${t.plat[0]}</a></div></div></div>
+   <div style="display:flex;flex-direction:column;align-items:center;gap:8px">${ring(t.score)}<span class="small muted">Fit score</span><button class="sm pri-btn" data-tb="${t.id}" style="width:100%">Create a brief</button><button class="sm" data-ask="Give me 5 ideas for the trend: ${esc(t.name.replace(/[“”]/g,''))}" style="width:100%">More ideas</button><button class="sm" data-like="${t.id}" style="width:100%">Remove</button></div></article>`).join('')}</div>`
+  :`<div class="card tint" style="text-align:center;padding:40px 16px"><p style="font-size:17px"><b>Like a trend and it will show up here.</b></p><p class="muted">Every saved trend keeps its fit score, best time to post, what to make and the risks.</p><a class="btn pri-btn" href="#trends" style="margin-top:12px">Browse trends</a></div>`);
+}
+function bindSaved(){
+  $$('[data-like]').forEach(b=>b.onclick=()=>toggleSave(b.dataset.like));
+  $$('[data-tb]').forEach(b=>b.onclick=()=>toStudio(trendToBrief(TRENDS.find(x=>x.id===b.dataset.tb))));
+  if($('#scopy'))$('#scopy').onclick=()=>copy(SAVED.map(id=>TRENDS.find(t=>t.id===id)).filter(Boolean).map(t=>`${t.name.replace(/[“”]/g,'')} (fit ${t.score}/100, ${t.plat.join(', ')})\nBest time: ${t.win}\nWhat to make: ${t.exec}\nRisks: ${t.risk}\nOpening line: ${t.hook}`).join('\n\n'));
+}
+
+/* ---------- 7b. Small marketing assistant (floating, on every page) ---------- */
+const SEASONS=[[12,'December',['Finals week','Winter break','Holidays','Early Decision day']],[1,'January',['New semester','MLK Day of service']],[2,'February',['Black History Month','Valentine’s Day']],[3,'March',['Women’s History Month','Spring break']],[4,'April',['Admitted student visits','Earth Day']],[5,'May',['Commencement','Lilac season']]];
+const LIB=[
+ ['What finals week looks like at 2 a.m. in Gleason Library','TikTok',12],['Winter break packing list, the honest student version','TikTok',12],['Holiday traditions from students around the world','Instagram carousel',12],['Professors share the best book they read this year','LinkedIn',12],['Current students record welcome messages for Early Decision admits','Instagram Reel',12],['Five discoveries from 2026 in 60 seconds','YouTube Short',12],
+ ['Students react to their spring class schedules','TikTok',1],['MLK Day: how Rochester students serve the city','Instagram carousel',1],['Researchers share what they hope to discover this year','LinkedIn',1],['A student who almost did not apply, on why they are glad they did','TikTok',1],
+ ['Black History Month: Rochester history from the library archives','Instagram carousel',2],['The science of love, explained by a neuroscientist','TikTok',2],['Couples who met at Rochester share how it started','Facebook',2],
+ ['Women leading Rochester research','LinkedIn carousel',3],['What students do when they stay on campus for spring break','Instagram Stories',3],
+ ['Tips for admitted student visits, from current students','TikTok',4],['Sustainability research happening on campus for Earth Day','Instagram carousel',4],
+ ['Graduates thank the person who got them here','Instagram Reel',5],['A lilac season photo walk around campus and the city','Instagram',5],['Seniors pass down one piece of advice to first-years','TikTok',5],
+ ['Meliora Weekend memories from alumni','Facebook',10],['Halloween costumes based on famous scientists','TikTok',10],['Move-in day: what families wish they had packed','Facebook',8]];
+const MW=[[/december|winter break|holiday|finals|hanukkah|kwanzaa|christmas|early decision/,12],[/january|new semester|spring semester|mlk|new year/,1],[/february|valentine|black history/,2],[/march|spring break|women/,3],[/april|earth day|admitted/,4],[/\bmay\b|commencement|graduat|lilac/,5],[/august|move.in/,8],[/september|october|\bfall\b|meliora|halloween|homecoming/,10]];
+function localAnswer(q){const s=q.toLowerCase();const hi=TRENDS.filter(t=>t.cat==='high');const mm=MW.find(m=>m[0].test(s));
+ if(mm&&/idea|post|content|campaign|what|do/.test(s)||mm&&s.split(/\s+/).length<5){const list=LIB.filter(x=>x[2]===mm[1]);const name=(SEASONS.find(z=>z[0]===mm[1])||[0,'that season'])[1];
+  return`**Ideas for ${name}:**\n${list.map(x=>`- **${x[0]}** (${x[1]})`).join('\n')}\n- **${hi[0].name.replace(/[“”]/g,'')}**, adapted for ${name} (${hi[0].plat.join(' and ')})\n\nStudent-made short videos get our best engagement (6.8%), so lead with those. Confirm any event dates before posting.`}
+ if(/compet|peer|cornell|duke|michigan|carnegie|cmu|northwestern|syracuse|differen/.test(s))return`**How peers differ from us:**\n- **Carnegie Mellon** films its technology working. That gets the most shares of any school we track (4.2%).\n- **Michigan and Syracuse** win with size, school spirit and humor. We cannot match their size, so we should be closer and more personal.\n- **Cornell and Duke** lean on campus beauty and health. Our one of a kind pairing is Eastman music with optics and URMC.\n\n**Do next:** one research demo video a week, one music and science story a month, and a paid student creator team.`;
+ if(/research|announce|study|paper|discover/.test(s))return`**How to promote a research announcement:**\n- **Day 1:** news story plus a LinkedIn post written by the lead researcher.\n- **Day 1:** a 60 second explainer with one object from the lab (explainers get 4.6%).\n- **Day 2:** an Instagram carousel: the problem, the approach, the result, what is still unknown, the source.\n- **Day 3:** a Threads post: “Ask the researcher anything,” then answer the best replies.\n- **Day 4 or 5:** a student angle on TikTok if students worked on it.\n\nRun every caption through **Brand Guardian** first. Big claims are the most common problem.`;
+ if(/prospective|admission|applicant|recruit|high school|apply/.test(s))return`**What works with prospective students:**\n- Videos made by current students get **6.8%** engagement, our best format.\n- Casual photo carousels get saved, which means “I want to remember this school.”\n- Deadline graphics get only **2.6%**. They look like ads.\n\n**Try next:** current students answering real applicant questions on TikTok, a “day in my major” series, and a welcome video for Early Decision admits.`;
+ if(/instagram/.test(s))return`**How to lift Instagram engagement (now 4.4%):**\n- Post carousels and Reels instead of single graphics. Carousels get 5.2%.\n- Use collab posts with departments and student creators to reach new people.\n- Open every Reel with a person talking in the first 2 seconds, with captions on screen.\n- Put links in Stories, not captions. Clicks are down.\n- Post the year in review photo dump between December 14 and 22.`;
+ if(/event|campaign|multi|concert|launch/.test(s))return`**One event, six platforms (example: the Eastman holiday concert):**\n- **Instagram:** countdown Story before, recap Reel after, posted with Eastman.\n- **TikTok:** a student performer’s “get ready with me” before the show.\n- **Facebook:** a photo album for parents and alumni.\n- **LinkedIn:** a professor on why music matters for well-being.\n- **YouTube:** the full performance plus short clips.\n- **Threads:** “What song gets you through finals?”\n\nUse the **Content Studio** to turn this into a full brief.`;
+ if(/trend|align|fit|viral/.test(s))return`**Trends that fit the University this week:**\n${hi.slice(0,5).map(t=>`- **${t.name.replace(/[“”]/g,'')}** (${t.score} out of 100). Best time: ${t.win.replace(/\.$/,'')}.`).join('\n')}\n\n**Skip:** AI selfie filters and rage bait videos. Both put our reputation at risk.`;
+ if(/perform|work|engag|number|result|metric/.test(s))return`**Last 30 days in short:**\n- **Worked:** student-made videos (6.8%) and casual carousels (5.2%). TikTok is up from 4.8% to 7.0%.\n- **Did not work:** admissions graphics (2.6%) and Facebook link posts with no media (1.1%).\n- **Do next:** students answer applicant questions, swap link posts for photos and video, and post one research explainer a week.`;
+ if(/caption|check|review|grammar|tone|voice/.test(s))return`Paste the caption into **Brand Guardian**. It highlights problem words, gives a score out of 100 and writes a fixed version in seconds. The most common problems are big claims (“breakthrough”, “cure”), hype words and too many hashtags.`;
+ if(/idea|ideas|more on|expand|build on/.test(s)){const t=q.replace(/^(give me |more )?(ideas?|more ideas)( for| on| about)?:?\s*/i,'').trim()||'a day in the life of a Rochester student';
+  return`**5 ways to build on “${t}”:**\n- Make it a 3 part series, one a week.\n- Tell it through a first-year student on TikTok.\n- Turn it into a LinkedIn post by a professor or alum.\n- Tie it to an upcoming moment: ${SEASONS[1][2][0]} in ${SEASONS[1][1]}.\n- Ask followers on Threads what they want to know about it, and use the answers for the next post.`}
+ return`**This week, focus on:**\n- Finals “study with me” videos on TikTok and Reels, Sunday to Wednesday evenings.\n- The laser fusion 60 second video on Tuesday, after the researcher approves it.\n- Unsung heroes #1, the snow crew, on Instagram Wednesday.\n- A Threads alumni question on Friday.\n- The Early Decision welcome kit (confirm the date with Admissions).\n\n**Why:** student-made video is our best format (6.8%), and research explainers fill a gap our peers leave open.`}
+const md=t=>esc(clean(t)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.+)$/gm,'<b>$1</b>').split('\n').reduce((a,l)=>{const m=l.match(/^\s*[-•*] (.*)/);if(m){if(!a.inList){a.out.push('<ul>');a.inList=1}a.out.push('<li>'+m[1]+'</li>')}else{if(a.inList){a.out.push('</ul>');a.inList=0}if(l.trim())a.out.push('<p>'+l+'</p>')}return a},{out:[],inList:0}).out.join('')+'';
+let ACHAT=store.get('achat',[]);
+const ASUGG=['What should we post this week?','Ideas for winter break','Ideas for Valentine’s Day','Which trends fit our brand?','How do we promote a research announcement?','What works with prospective students?','How can we improve Instagram?','What are peer schools doing differently?'];
+function aRender(){const box=$('#amsgs');box.innerHTML=(ACHAT.length?'':'<div class="msg">Hi. Ask me what to post, ideas for any season or topic, how to promote something, or what peer schools are doing.</div>')+ACHAT.map(m=>`<div class="msg ${m.role==='user'?'me':''}">${m.role==='user'?esc(m.content):md(m.content)}</div>`).join('');box.scrollTop=box.scrollHeight}
+function aOpen(q){const p=$('#apanel');p.hidden=false;$('#abtn').setAttribute('aria-expanded','true');$('#abtn').hidden=true;aRender();if(q)aSend(q);else $('#ain').focus()}
+function aClose(){$('#apanel').hidden=true;$('#abtn').hidden=false;$('#abtn').setAttribute('aria-expanded','false');$('#abtn').focus()}
+async function aSend(q){q=q.trim();if(!q)return;ACHAT.push({role:'user',content:q});aRender();const box=$('#amsgs');const out=document.createElement('div');out.className='msg';out.innerHTML='<span class="spin"></span>';box.appendChild(out);box.scrollTop=box.scrollHeight;$('#ain').value='';
+  let ans=null;if(AI){const ctx={today:TODAY.toDateString(),week:WEEK_LABEL,brand:BRAND.oneLiner,trends:TRENDS.map(t=>({name:t.name,fit:t.score,cat:t.cat,plat:t.plat,best:t.win})),peers:COMP.map(c=>({n:c.n,engagement:c.er,smart:c.inn,gap:c.gap,forUs:c.learn})),performance:{platform:PERF.platform,topic:PERF.pillar,format:PERF.format},upcoming:SEASONS.map(s=>s[1]+': '+s[2].join(', ')),dates:EVENTS.map(e=>e[0]+' '+e[1])};
+   let msgs=ACHAT.slice(-8).map(m=>({role:m.role,content:m.content}));while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+   msgs[0]={role:'user',content:`You are a small marketing assistant inside the University of Rochester Brand Intelligence Hub, helping the brand, communications and social media team. Give strategic, specific, actionable answers grounded in the hub data below. When asked for ideas, give 4 to 6 concrete ideas specific to Rochester (Eastman School of Music, Institute of Optics, Laboratory for Laser Energetics, URMC, snow, lilacs, the city). Say when data is sample data. Never invent statistics, dates or University policies. Keep answers under 170 words with short bullets and **bold**. ${RULES}\nHUB DATA: ${JSON.stringify(ctx)}\n\nQUESTION: ${msgs[0].content}`};
+   ans=await ask(msgs,{cache:false,onText:({text})=>{out.innerHTML=md(text);box.scrollTop=box.scrollHeight}})}
+  if(!ans)ans=localAnswer(q);ACHAT.push({role:'assistant',content:clean(ans)});ACHAT=ACHAT.slice(-20);store.set('achat',ACHAT);aRender()}
+{ $('#achips').innerHTML=ASUGG.map(s=>`<button class="sm" data-aq="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#achips').onclick=e=>{const q=e.target.closest('[data-aq]');if(q)aSend(q.dataset.aq)};
+  $('#abtn').onclick=()=>aOpen();$('#aclose').onclick=aClose;$('#aclear').onclick=()=>{ACHAT=[];store.set('achat',[]);aRender()};
+  $('#aform').onsubmit=e=>{e.preventDefault();aSend($('#ain').value)};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#apanel').hidden)aClose()});
+  document.addEventListener('click',e=>{const z=e.target.closest('[data-tsv]');if(z){e.preventDefault();if(cur()!=='week'){location.hash='week'}setTimeout(()=>{const c=$('#tsv');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},60);return}const a=e.target.closest('[data-ask]');if(a){e.preventDefault();aOpen(a.dataset.ask)}}); }
+
+/* ---------- render ---------- */
+const R={week:[vWeek,bindWeek],trends:[vTrends,bindTrends],competitors:[vCompetitors,bindCompetitors],studio:[vStudio,bindStudio],guardian:[vGuardian,bindGuardian],performance:[vPerformance,bindPerformance],saved:[vSaved,bindSaved]};
+function render(){if(lineRO){lineRO.disconnect();lineRO=null}navR();const v=R[cur()];$('#main').innerHTML=v[0]();if(v[1])v[1]()}
+render();
+}
+</script>
+</body>
+</html>
